@@ -18,7 +18,6 @@
 | `version.json` | 自动更新清单（当前指向 alpha 2.01 / versionCode 23） |
 | `qinglight-2.01.apk` | alpha 2.01（23），当前最新版，含启动自动检测更新功能 |
 | `qinglight-2.00.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
-| `qinglight-1.9.0.apk` | 原发布版备份（21，签名不同，仅备份） |
 | `source/1.9.0/` | 1.9.0 完整 Flutter 源码 |
 | `source/2.00-test/` | 2.00 完整 Flutter 源码（含自动检测弹窗与 GitHub Pages 更新地址） |
 | `source/2.01/` | 2.01 完整 Flutter 源码（同功能，版本递增） |
@@ -42,4 +41,3 @@
 
 发新版时：同步 `version.dart`、`android/app/build.gradle`、`version.json`、`index.html`，用**同一个签名**构建 APK，推送到 `main` 分支并上传 Release 资产。
 
-> 注意：`qinglight-1.9.0.apk` 的签名与 2.00/2.01 不同，不能覆盖安装；2.00 → 2.01 同签名可直接覆盖。

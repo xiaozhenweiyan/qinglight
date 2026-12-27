@@ -19,7 +19,7 @@ class UpdateInfo {
 /// 访问发布站点 version.json 比对版本，发现新版本后由原生层下载并拉起安装。
 class UpdateChecker {
   static const String base = 'https://a748d687ffd8904e8.app.workbuddy.host';
-  static const String shareCode = 'DRBVGZ7POL';
+  static const String shareCode = '';
   static const MethodChannel _channel = MethodChannel('com.qinglight.qinglight/update');
   static const MethodChannel _events = MethodChannel('com.qinglight.qinglight/updateEvents');
 
