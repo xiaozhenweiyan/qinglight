@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>轻light · 下载与自动更新</title>
+<style>
+  :root {
+    --bg: #f2f2f7; --surface: #ffffff; --field: rgba(120,120,128,.10);
+    --label: #000000; --label-2: #6e6e73; --hairline: rgba(60,60,67,.18);
+    --accent: #a84607; --accent-fill: #b54d08; --accent-on-fill: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --surface: #1c1c1e; --field: rgba(120,120,128,.18);
+      --label: #ffffff; --label-2: #a1a1a6; --hairline: rgba(84,84,88,.55);
+      --accent: #ff9f4a; --accent-fill: #ff9f4a; --accent-on-fill: #000000;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: var(--bg); color: var(--label);
+    font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(440px, calc(100vw - 32px)); padding: 24px 0; }
+  .card {
+    background: var(--surface); border-radius: 20px; padding: 28px 24px 24px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 36px rgba(0,0,0,.06);
+  }
+  .app { display: flex; align-items: center; gap: 14px; }
+  .icon {
+    width: 60px; height: 60px; border-radius: 15px; flex: none;
+    background: linear-gradient(180deg, #d96812, #a84607);
+    display: grid; place-items: center;
+  }
+  .icon svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  h1 { font-size: 22px; line-height: 28px; letter-spacing: -.4px; margin: 0 0 3px; font-weight: 600; }
+  .sub { font-size: 13px; color: var(--label-2); margin: 0; }
+  .badge {
+    margin-left: auto; padding: 4px 10px; border-radius: 999px;
+    background: var(--field); color: var(--accent); font-size: 12px; font-weight: 600;
+  }
+  .meta { margin: 22px 0 0; border-top: 1px solid var(--hairline); }
+  .kv { display: flex; align-items: center; height: 44px; font-size: 14px; border-bottom: 1px solid var(--hairline); }
+  .kv span:first-child { color: var(--label-2); }
+  .kv span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .dl {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 48px; margin-top: 20px; border-radius: 999px;
+    background: var(--accent-fill); color: var(--accent-on-fill); text-decoration: none;
+    font-size: 16px; font-weight: 600; letter-spacing: -.2px;
+  }
+  .dl.secondary { background: var(--field); color: var(--label); font-size: 14px; min-height: 44px; margin-top: 10px; }
+  .dl:active { opacity: .8; }
+  .dl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .note { font-size: 12px; line-height: 19px; color: var(--label-2); margin: 16px 4px 0; }
+  .note b { color: var(--label); font-weight: 600; }
+  .steps { margin: 8px 0 0; padding-left: 18px; }
+  .steps li { margin: 4px 0; }
+  code { background: var(--field); padding: 1px 5px; border-radius: 5px; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="app">
+      <div class="icon">
+        <svg viewBox="0 0 24 24"><path d="M8 4C6.5 4 6 5 6 6.5v3.2C6 10.5 5.2 11 4 12c1.2 1 2 1.5 2 2.3v3.2C6 19 6.5 20 8 20M16 4c1.5 0 2 1 2 2.5v3.2c0 .8.8 1.3 2 2.3-1.2 1-2 1.5-2 2.3v3.2c0 1.5-.5 2.5-2 2.5"/><circle cx="12" cy="12" r="1"/></svg>
+      </div>
+      <div>
+        <h1>轻light</h1>
+        <p class="sub">把常用小工具，放进一个安静的地方</p>
+      </div>
+      <span class="badge">自动更新</span>
+    </div>
+    <div class="meta">
+      <div class="kv"><span>最新版本</span><span>alpha 2.01（23）</span></div>
+      <div class="kv"><span>更新体验入口</span><span>alpha 2.00（22）</span></div>
+      <div class="kv"><span>安装包</span><span id="size">Android APK</span></div>
+      <div class="kv"><span>系统要求</span><span>Android 5.0 及以上</span></div>
+    </div>
+    <a class="dl" href="./qinglight-2.01.apk" download="qinglight-alpha-2.01.apk">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+      下载最新版 2.01
+    </a>
+    <a class="dl secondary" href="./qinglight-2.00.apk" download="qinglight-alpha-2.00.apk">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+      下载 2.00（体验自动更新弹窗）
+    </a>
+  </div>
+  <p class="note">
+    <b>自动更新怎么用</b>
+    <ol class="steps">
+      <li>先安装 <code>alpha 2.00</code>：它已接入本页 <code>version.json</code>，并新增「启动自动检测更新」功能。</li>
+      <li>每次打开软件会自动检查版本；发现有新版本时弹窗显示更新内容，可选「立即更新」或「稍后更新」。</li>
+      <li>选择「立即更新」会自动下载 <code>alpha 2.01</code> 并拉起安装，同签名可直接覆盖。</li>
+    </ol>
+  </p>
+</div>
+<script>
+fetch('./qinglight-2.01.apk', { method: 'HEAD' }).then(r => {
+  const n = Number(r.headers.get('content-length'));
+  if (n) document.getElementById('size').textContent = (n / 1024 / 1024).toFixed(1) + ' MB';
+}).catch(() => {});
+</script>
+</body>
+</html>

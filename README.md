@@ -1,0 +1,45 @@
+# 轻light · 自动更新分发
+
+「轻light」Flutter Android 应用的稳定分发仓库：GitHub Pages 提供下载页与自动更新清单，GitHub Releases 提供正式安装包。
+
+## 稳定地址（GitHub Pages）
+
+- 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
+- 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.01.apk`
+
+客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
+
+## 目录说明
+
+| 路径 | 说明 |
+|---|---|
+| `index.html` | 下载页，提供最新版与自动更新体验入口 |
+| `version.json` | 自动更新清单（当前指向 alpha 2.01 / versionCode 23） |
+| `qinglight-2.01.apk` | alpha 2.01（23），当前最新版，含启动自动检测更新功能 |
+| `qinglight-2.00.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
+| `qinglight-1.9.0.apk` | 原发布版备份（21，签名不同，仅备份） |
+| `source/1.9.0/` | 1.9.0 完整 Flutter 源码 |
+| `source/2.00-test/` | 2.00 完整 Flutter 源码（含自动检测弹窗与 GitHub Pages 更新地址） |
+| `source/2.01/` | 2.01 完整 Flutter 源码（同功能，版本递增） |
+
+## 新增功能：启动自动检测更新
+
+- `lib/update_dialog.dart`：`UpdateChoiceDialog`，按应用主题玻璃质感展示版本号、更新内容，提供「立即更新」与「稍后更新」。
+- `lib/main.dart`：`initState` 首帧后调用 `_checkUpdateOnLaunch()`，每次打开应用自动请求 `version.json`；若有新版本则弹窗，用户选择「立即更新」才执行下载与安装，本次启动只提示一次。
+- 设置页原有的「检查更新」入口保留。
+
+## 更新清单格式
+
+```json
+{
+  "versionCode": 23,
+  "versionName": "alpha 2.01",
+  "apk": "qinglight-2.01.apk",
+  "notes": "更新内容会显示在弹窗里"
+}
+```
+
+发新版时：同步 `version.dart`、`android/app/build.gradle`、`version.json`、`index.html`，用**同一个签名**构建 APK，推送到 `main` 分支并上传 Release 资产。
+
+> 注意：`qinglight-1.9.0.apk` 的签名与 2.00/2.01 不同，不能覆盖安装；2.00 → 2.01 同签名可直接覆盖。

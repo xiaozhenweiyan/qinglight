@@ -1,0 +1,6 @@
+{
+  "versionCode": 23,
+  "versionName": "alpha 2.01",
+  "apk": "qinglight-2.01.apk",
+  "notes": "新增启动自动检测更新：每次打开应用自动检查新版本，弹窗展示更新内容，可选择「立即更新」或「稍后更新」；更新地址切换为 GitHub Pages 稳定链接。"
+}
