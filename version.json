@@ -1,6 +1,6 @@
 {
-  "versionCode": 23,
-  "versionName": "alpha 2.01",
-  "apk": "qinglight-2.01.apk",
-  "notes": "新增启动自动检测更新：每次打开应用自动检查新版本，弹窗展示更新内容，可选择「立即更新」或「稍后更新」；更新地址切换为 GitHub Pages 稳定链接。"
+  "versionCode": 24,
+  "versionName": "alpha 2.02",
+  "apk": "qinglight-2.02.apk",
+  "notes": "随手记模块全面升级：块式编辑器与 Markdown 实时预览、多级笔记本与标签、灵感收集箱、全文搜索与多条件筛选、[[双向链接]] 与知识图谱、时间轴与日记模式、图片/附件/链接预览与全屏缩放、自动保存与导入导出。支持旧版笔记数据自动迁移。"
 }

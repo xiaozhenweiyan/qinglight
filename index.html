@@ -76,31 +76,31 @@
       <span class="badge">自动更新</span>
     </div>
     <div class="meta">
-      <div class="kv"><span>最新版本</span><span>alpha 2.01（23）</span></div>
-      <div class="kv"><span>更新体验入口</span><span>alpha 2.00（22）</span></div>
+      <div class="kv"><span>最新版本</span><span>alpha 2.02（24）</span></div>
+      <div class="kv"><span>上一版本</span><span>alpha 2.01（23）</span></div>
       <div class="kv"><span>安装包</span><span id="size">Android APK</span></div>
       <div class="kv"><span>系统要求</span><span>Android 5.0 及以上</span></div>
     </div>
-    <a class="dl" href="./qinglight-2.01.apk" download="qinglight-alpha-2.01.apk">
+    <a class="dl" href="./qinglight-2.02.apk" download="qinglight-alpha-2.02.apk">
       <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
-      下载最新版 2.01
+      下载最新版 2.02
     </a>
-    <a class="dl secondary" href="./qinglight-2.00.apk" download="qinglight-alpha-2.00.apk">
+    <a class="dl secondary" href="./qinglight-2.01.apk" download="qinglight-alpha-2.01.apk">
       <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
-      下载 2.00（体验自动更新弹窗）
+      下载 2.01（上一版）
     </a>
   </div>
   <p class="note">
     <b>自动更新怎么用</b>
     <ol class="steps">
-      <li>先安装 <code>alpha 2.00</code>：它已接入本页 <code>version.json</code>，并新增「启动自动检测更新」功能。</li>
+      <li>先安装 <code>alpha 2.01 或 2.02</code>：它已接入本页 <code>version.json</code>，启动时会自动检测更新。</li>
       <li>每次打开软件会自动检查版本；发现有新版本时弹窗显示更新内容，可选「立即更新」或「稍后更新」。</li>
-      <li>选择「立即更新」会自动下载 <code>alpha 2.01</code> 并拉起安装，同签名可直接覆盖。</li>
+      <li>选择「立即更新」会自动下载 <code>alpha 2.02</code> 并拉起安装，同签名可直接覆盖。</li>
     </ol>
   </p>
 </div>
 <script>
-fetch('./qinglight-2.01.apk', { method: 'HEAD' }).then(r => {
+fetch('./qinglight-2.02.apk', { method: 'HEAD' }).then(r => {
   const n = Number(r.headers.get('content-length'));
   if (n) document.getElementById('size').textContent = (n / 1024 / 1024).toFixed(1) + ' MB';
 }).catch(() => {});
