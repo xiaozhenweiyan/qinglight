@@ -6,7 +6,7 @@
 
 - 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
 - 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
-- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.03.apk`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.04.apk`
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
@@ -15,8 +15,8 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
-| `version.json` | 自动更新清单（当前指向 alpha 2.03 / versionCode 25） |
-| `qinglight-2.03.apk` | alpha 2.03（25），当前最新版，修复更新下载慢/检测失败 |
+| `version.json` | 自动更新清单（当前指向 alpha 2.04 / versionCode 26） |
+| `qinglight-2.04.apk` | alpha 2.04（26），当前最新版，修复弹层/返回键/Markdown/自动保存/下载速度 |
 | `qinglight-2.02.apk` | alpha 2.02（24），随手记模块全面升级 |
 | `qinglight-2.01.apk` | alpha 2.01（23），含启动自动检测更新功能 |
 | `qinglight-2.00.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
@@ -24,7 +24,7 @@
 | `source/2.00-test/` | 2.00 完整 Flutter 源码（含自动检测弹窗与 GitHub Pages 更新地址） |
 | `source/2.01/` | 2.01 完整 Flutter 源码（同功能，版本递增） |
 | `source/2.02/` | 2.02 完整 Flutter 源码（随手记模块升级） |
-| `source/2.03/` | 2.03 完整 Flutter 源码（更新下载与检测修复） |
+| `source/2.04/` | 2.03 完整 Flutter 源码（更新下载与检测修复） |
 
 ## 新增功能：启动自动检测更新
 
@@ -37,8 +37,8 @@
 ```json
 {
   "versionCode": 25,
-  "versionName": "alpha 2.03",
-  "apk": "qinglight-2.03.apk",
+  "versionName": "alpha 2.04",
+  "apk": "qinglight-2.04.apk",
   "notes": "更新内容会显示在弹窗里"
 }
 ```
