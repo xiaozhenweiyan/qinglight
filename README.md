@@ -6,7 +6,7 @@
 
 - 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
 - 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
-- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.11.apk`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.12.apk`
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
@@ -15,8 +15,8 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
-| `version.json` | 自动更新清单（当前指向 alpha 2.11 / versionCode 33） |
-| `qinglight-2.11.apk` | alpha 2.11（33），当前最新版，沙漏计时后台不丢 + 结束持续提醒 |
+| `version.json` | 自动更新清单（当前指向 alpha 2.12 / versionCode 34） |
+| `qinglight-2.12.apk` | alpha 2.12（34），当前最新版，全软件 UX/UE 升级第一阶段（全局基础体验） |
 | `qinglight-2.02.apk` | alpha 2.02（24），随手记模块全面升级 |
 | `qinglight-2.01.apk` | alpha 2.01（23），含启动自动检测更新功能 |
 | `qinglight-2.00.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
@@ -25,6 +25,7 @@
 | `source/2.01/` | 2.01 完整 Flutter 源码（同功能，版本递增） |
 | `source/2.02/` | 2.02 完整 Flutter 源码（随手记模块升级） |
 | `source/2.11/` | 2.11 完整 Flutter 源码（计时服务与 UX 增强） |
+| `source/2.12/` | 2.12 完整 Flutter 源码（全软件 UX/UE 升级第一阶段（全局基础体验）） |
 
 ## 新增功能：启动自动检测更新
 
@@ -36,9 +37,9 @@
 
 ```json
 {
-  "versionCode": 33,
-  "versionName": "alpha 2.11",
-  "apk": "qinglight-2.11.apk",
+  "versionCode": 34,
+  "versionName": "alpha 2.12",
+  "apk": "qinglight-2.12.apk",
   "notes": "更新内容会显示在弹窗里"
 }
 ```
