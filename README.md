@@ -6,7 +6,7 @@
 
 - 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
 - 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
-- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.19.apk`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.20.apk`
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
@@ -15,8 +15,8 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
-| `version.json` | 自动更新清单（当前指向 alpha 2.19 / versionCode 41） |
-| `qinglight-2.19.apk` | alpha 2.19（41），当前最新版，按设计稿重做首页夜空山景、品牌艺术字、粘贴识别区与工具目录，底部工具栏保持不变|
+| `version.json` | 自动更新清单（当前指向 alpha 2.20 / versionCode 42） |
+| `qinglight-2.20.apk` | alpha 2.20（42），当前最新版，恢复原生惯性滚动，夜空山景始终可见，收紧首页排版并移除重复切换行|
 | `qinglight-2.02.apk` | alpha 2.02（24），随手记模块全面升级 |
 | `qinglight-2.01.apk` | alpha 2.01（23），含启动自动检测更新功能 |
 | `qinglight-2.00.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
@@ -41,6 +41,8 @@
 
 | `source/2.19/` | 2.19 完整 Flutter 源码（按设计稿重做首页夜空山景、品牌艺术字、粘贴识别区与工具目录，底部工具栏保持不变） |
 
+| `source/2.20/` | 2.20 完整 Flutter 源码（恢复原生惯性滚动，夜空山景始终可见，收紧首页排版并移除重复切换行） |
+
 ## 新增功能：启动自动检测更新
 
 - `lib/update_dialog.dart`：`UpdateChoiceDialog`，按应用主题玻璃质感展示版本号、更新内容，提供「立即更新」与「稍后更新」。
@@ -51,9 +53,9 @@
 
 ```json
 {
-  "versionCode": 41,
-  "versionName": "alpha 2.19",
-  "apk": "qinglight-2.19.apk",
+  "versionCode": 42,
+  "versionName": "alpha 2.20",
+  "apk": "qinglight-2.20.apk",
   "notes": "更新内容会显示在弹窗里"
 }
 ```
