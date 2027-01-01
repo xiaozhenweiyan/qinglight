@@ -10,6 +10,34 @@
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
+## 历史 APK 版本命名规范
+
+- **正常命名**（功能已完善、问题已改对，可直接按版本号识别）：`2.11`、`2.16`、`2.17`、`2.18`、`2.21`、`2.23`、`2.24`、`2.25`、`2.28`、`2.29`、`2.29.a`。这些版本的 APK 保留 `qinglight-<版本>.apk` 干净命名，tag `v<版本>` 指向对应源码提交。
+- **测试快照命名**（旧版本存在未改对的问题，仅作为 git 快照回溯，不建议安装）：文件名加长测试编码后缀 `qinglight-<版本>-SNAP-<commit>-TEST-<阶段码>.apk`，其中 `<commit>` 为该版本发布提交的真实 git 短哈希，Release 标题与正文同步标注；原 tag `v<版本>` 保持不变，仍然是对应提交的 git 快照。
+
+| 版本 | 快照编码 | 当时的已知问题 |
+|---|---|---|
+| `2.00` | `SNAP-2707288-TEST-EARLY-UPDATE-PROBE` | 自动更新链路初版，更新下载与检测尚不稳定 |
+| `2.01` | `SNAP-2707288-TEST-EARLY-UPDATE-FAIL` | 移除网格波浪与按钮高光，但旧版升级下载仍会失败 |
+| `2.02` | `SNAP-6aed40e-TEST-NOTES-DRAFT-MD-WIP` | 随手记首轮升级，Markdown 渲染、删除持久化与返回键仍有问题 |
+| `2.03` | `SNAP-abd1c2b-TEST-DL-PARALLEL-SLOW` | 4 路并行下载反而更慢，更新检测失败处理不稳 |
+| `2.04` | `SNAP-1d120ce-TEST-MD-LIVE-ECHO-DUP` | Markdown 写一句显示一句，且同版本 2.04 重复提示更新 |
+| `2.05` | `SNAP-51cf387-TEST-NOTES-BLOCK-NO-DIALOG` | 随手记仍逐行拆块，启动自动检测弹窗不出现、工具页无独立背景 |
+| `2.06` | `SNAP-64db94f-TEST-DIALOG-NO-LOCALIZATIONS` | 启动弹窗因拿不到 MaterialLocalizations 从不出现 |
+| `2.07` | `SNAP-a7ee376-TEST-TOOL-PAGE-TRANSPARENT` | 除随手记外所有工具页无独立不透明背景，首页透出 |
+| `2.08` | `SNAP-ad01556-TEST-UPDATE-POPUP-LATE` | 更新弹窗要先进设置页才弹，点立即更新先白等多源测速 |
+| `2.09` | `SNAP-ecb9622-TEST-CHRONO-SPLIT-LEGACY` | 倒计时与秒表仍分离，时长仍需手填带年份日期 |
+| `2.10` | `SNAP-42cd6b7-TEST-HOURGLASS-ROUGH-INPUT` | 双向沙漏初版刻意、手填时长，落沙与深浅色切换未修好 |
+| `2.12` | `SNAP-b61f00c-TEST-UX-PHASE1-INTERIM` | UX/UE 第一阶段中间态，被 2.13 完整覆盖 |
+| `2.13` | `SNAP-12132f3-TEST-UX-PHASE2-INTERIM` | UX/UE 第二阶段中间态，沙漏与外观锁死仍未修 |
+| `2.14` | `SNAP-74f914a-TEST-HOURGLASS-ARTIFICIAL` | 沙漏重做仍显刻意，外观切换锁死且落沙不流动 |
+| `2.15` | `SNAP-6bf08f7-TEST-THEME-LOCK-SAND-FAKE` | 沙漏精绘后深浅色仍锁死、沙不流动、提示条误进随手记 |
+| `2.19` | `SNAP-70e7990-TEST-SCROLL-REGRESSION` | 首页改版引入松手即停、夜空背景丢失与重复切换行三处回归 |
+| `2.20` | `SNAP-b64eeb4-TEST-FAKE-BACKDROP-DRAWN` | 滑动与排版已修，但仍是手绘假山景，未换用户原图 |
+| `2.22` | `SNAP-3f5f892-TEST-TINT-TOO-FAINT` | 工具分类淡色底托过浅看不清，于 2.24 加深 |
+| `2.26` | `SNAP-83a4846-TEST-LAYOUT-AI-UNFINISHED` | 三种排列去 AI 化不彻底，于 2.27 继续修 |
+| `2.27` | `SNAP-2290296-TEST-GRID-ROW-GAP-ZERO` | 网格上下两排按钮紧贴无间隔，于 2.28 修复 |
+
 ## 目录说明
 
 | 路径 | 说明 |
@@ -17,9 +45,9 @@
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
 | `version.json` | 自动更新清单（当前指向 alpha 2.29.a / versionCode 52） |
 | `qinglight-2.29.a.apk` | alpha 2.29.a（52），当前最新版，随手记与沙漏纸感化、去塑料质感|
-| `qinglight-2.02.apk` | alpha 2.02（24），随手记模块全面升级 |
-| `qinglight-2.01.apk` | alpha 2.01（23），含启动自动检测更新功能 |
-| `qinglight-2.00.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
+| `qinglight-2.02-SNAP-6aed40e-TEST-NOTES-DRAFT-MD-WIP.apk` | alpha 2.02（24），随手记模块全面升级 |
+| `qinglight-2.01-SNAP-2707288-TEST-EARLY-UPDATE-FAIL.apk` | alpha 2.01（23），含启动自动检测更新功能 |
+| `qinglight-2.00-SNAP-2707288-TEST-EARLY-UPDATE-PROBE.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
 | `source/1.9.0/` | 1.9.0 完整 Flutter 源码 |
 | `source/2.00-test/` | 2.00 完整 Flutter 源码（含自动检测弹窗与 GitHub Pages 更新地址） |
 | `source/2.01/` | 2.01 完整 Flutter 源码（同功能，版本递增） |
