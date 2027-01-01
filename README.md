@@ -6,7 +6,7 @@
 
 - 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
 - 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
-- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.28.apk`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.29.apk`
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
@@ -15,8 +15,8 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
-| `version.json` | 自动更新清单（当前指向 alpha 2.28 / versionCode 50） |
-| `qinglight-2.28.apk` | alpha 2.28（50），当前最新版，统一三种排列模式 10px 行距|
+| `version.json` | 自动更新清单（当前指向 alpha 2.29 / versionCode 51） |
+| `qinglight-2.29.apk` | alpha 2.29（51），当前最新版，下载源并行测速、实时速度与慢源切换反馈|
 | `qinglight-2.02.apk` | alpha 2.02（24），随手记模块全面升级 |
 | `qinglight-2.01.apk` | alpha 2.01（23），含启动自动检测更新功能 |
 | `qinglight-2.00.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
@@ -59,6 +59,8 @@
 
 | `source/2.28/` | 2.28 完整 Flutter 源码（统一三种排列模式 10px 行距） |
 
+| `source/2.29/` | 2.29 完整 Flutter 源码（下载源并行测速、实时速度与慢源切换反馈） |
+
 ## 新增功能：启动自动检测更新
 
 - `lib/update_dialog.dart`：`UpdateChoiceDialog`，按应用主题玻璃质感展示版本号、更新内容，提供「立即更新」与「稍后更新」。
@@ -69,9 +71,9 @@
 
 ```json
 {
-  "versionCode": 50,
-  "versionName": "alpha 2.28",
-  "apk": "qinglight-2.28.apk",
+  "versionCode": 51,
+  "versionName": "alpha 2.29",
+  "apk": "qinglight-2.29.apk",
   "notes": "更新内容会显示在弹窗里"
 }
 ```
