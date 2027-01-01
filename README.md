@@ -6,7 +6,7 @@
 
 - 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
 - 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
-- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.24.apk`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.25.apk`
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
@@ -15,8 +15,8 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
-| `version.json` | 自动更新清单（当前指向 alpha 2.24 / versionCode 46） |
-| `qinglight-2.24.apk` | alpha 2.24（46），当前最新版，分类配色加深并修复日常工具问题|
+| `version.json` | 自动更新清单（当前指向 alpha 2.25 / versionCode 47） |
+| `qinglight-2.25.apk` | alpha 2.25（47），当前最新版，默认自动配色、语义色搭配与更新检测 UE 优化|
 | `qinglight-2.02.apk` | alpha 2.02（24），随手记模块全面升级 |
 | `qinglight-2.01.apk` | alpha 2.01（23），含启动自动检测更新功能 |
 | `qinglight-2.00.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
@@ -51,6 +51,8 @@
 
 | `source/2.24/` | 2.24 完整 Flutter 源码（分类配色加深并修复日常工具问题） |
 
+| `source/2.25/` | 2.25 完整 Flutter 源码（默认自动配色、语义色搭配与更新检测 UE 优化） |
+
 ## 新增功能：启动自动检测更新
 
 - `lib/update_dialog.dart`：`UpdateChoiceDialog`，按应用主题玻璃质感展示版本号、更新内容，提供「立即更新」与「稍后更新」。
@@ -61,9 +63,9 @@
 
 ```json
 {
-  "versionCode": 46,
-  "versionName": "alpha 2.24",
-  "apk": "qinglight-2.24.apk",
+  "versionCode": 47,
+  "versionName": "alpha 2.25",
+  "apk": "qinglight-2.25.apk",
   "notes": "更新内容会显示在弹窗里"
 }
 ```
