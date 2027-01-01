@@ -6,7 +6,7 @@
 
 - 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
 - 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
-- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.21.apk`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.22.apk`
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
@@ -15,8 +15,8 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
-| `version.json` | 自动更新清单（当前指向 alpha 2.21 / versionCode 43） |
-| `qinglight-2.21.apk` | alpha 2.21（43），当前最新版，首页、所有工具页与随手记页统一铺用户提供的夜空山景原图，移除手绘伪背景|
+| `version.json` | 自动更新清单（当前指向 alpha 2.22 / versionCode 44） |
+| `qinglight-2.22.apk` | alpha 2.22（44），当前最新版，按分类给工具格加入低饱和淡色底托与图标着色，和夜空晚霞背景协调|
 | `qinglight-2.02.apk` | alpha 2.02（24），随手记模块全面升级 |
 | `qinglight-2.01.apk` | alpha 2.01（23），含启动自动检测更新功能 |
 | `qinglight-2.00.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
@@ -45,6 +45,8 @@
 
 | `source/2.21/` | 2.21 完整 Flutter 源码（首页、所有工具页与随手记页统一铺用户提供的夜空山景原图，移除手绘伪背景） |
 
+| `source/2.22/` | 2.22 完整 Flutter 源码（按分类给工具格加入低饱和淡色底托与图标着色，和夜空晚霞背景协调） |
+
 ## 新增功能：启动自动检测更新
 
 - `lib/update_dialog.dart`：`UpdateChoiceDialog`，按应用主题玻璃质感展示版本号、更新内容，提供「立即更新」与「稍后更新」。
@@ -55,9 +57,9 @@
 
 ```json
 {
-  "versionCode": 43,
-  "versionName": "alpha 2.21",
-  "apk": "qinglight-2.21.apk",
+  "versionCode": 44,
+  "versionName": "alpha 2.22",
+  "apk": "qinglight-2.22.apk",
   "notes": "更新内容会显示在弹窗里"
 }
 ```
