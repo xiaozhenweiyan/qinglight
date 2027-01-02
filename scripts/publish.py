@@ -276,7 +276,7 @@ def verify_online(ver, build, token=None, wait=True):
     head = requests.head(apk_url, allow_redirects=True, timeout=20)
     if head.status_code != 200:
         fail(f'线上安装包不可访问：{head.status_code}')
-    for path in ('', 'index.html', 'assets/bg_nightscape.png',
+    for path in ('', 'index.html', 'changelog.html', 'assets/bg_nightscape.png',
                  'web/', 'web/index.html', 'web/styles.css', 'web/app.js',
                  'web/engine.js', 'web/panels.js', 'web/icons.js',
                  'web/assets/bg_nightscape.png'):
