@@ -90,6 +90,19 @@ def guard_android_resources(src):
     say('安卓资源守护通过（无无效 ZXing 主题属性）')
 
 
+def guard_web(ver, build):
+    """网页复刻版托管在仓库 web/ 目录（GitHub Pages），版本必须与主线一致。"""
+    eng = REPO / 'web' / 'engine.js'
+    if not (REPO / 'web' / 'index.html').exists() or not eng.exists():
+        fail('缺少 GitHub Pages 网页版 web/ 目录')
+    s = eng.read_text(encoding='utf-8')
+    wv = re.search(r"APP_VERSION\s*=\s*'alpha ([^']+)'", s)
+    wb = re.search(r'APP_BUILD\s*=\s*(\d+)', s)
+    if not wv or not wb or wv.group(1) != ver or int(wb.group(1)) != build:
+        fail(f'网页版版本与主线不一致：web={wv.group(1) if wv else "?"}/{wb.group(1) if wb else "?"}，主线={ver}/{build}')
+    say('网页版守护通过（托管于 GitHub Pages 且与主线版本一致）')
+
+
 def analyze_and_test(src):
     say('静态分析…')
     # flutter analyze 只要存在 info 级 lint 也会返回非零，不能按退出码判失败；
@@ -263,7 +276,10 @@ def verify_online(ver, build, token=None, wait=True):
     head = requests.head(apk_url, allow_redirects=True, timeout=20)
     if head.status_code != 200:
         fail(f'线上安装包不可访问：{head.status_code}')
-    for path in ('', 'index.html', 'assets/bg_nightscape.png'):
+    for path in ('', 'index.html', 'assets/bg_nightscape.png',
+                 'web/', 'web/index.html', 'web/styles.css', 'web/app.js',
+                 'web/engine.js', 'web/panels.js', 'web/icons.js',
+                 'web/assets/bg_nightscape.png'):
         q = requests.head(f'{PAGES}/{path}', allow_redirects=True, timeout=20)
         if q.status_code != 200:
             fail(f'线上资源不可访问：{path} -> {q.status_code}')
@@ -289,6 +305,7 @@ def main():
         return
 
     guard_android_resources(src)
+    guard_web(ver, build)
     analyze_and_test(src)
     apk = REPO / f'qinglight-{ver}.apk'
     if args.no_build and apk.exists():
