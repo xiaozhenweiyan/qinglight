@@ -136,6 +136,14 @@ def build_apk(src, ver, build):
         if so not in listing:
             fail(f'安装包缺少原生库：{so}')
     say(f'安装包校验通过：{apk.name}，{apk.stat().st_size} 字节，SHA1 {sha[:12]}…')
+    # 关键：APK 常在本程序内才构建出来，必须当场入库，否则 main / Pages 上不会出现该安装包。
+    tracked = run(['git', 'ls-files', '--error-unmatch', apk.name], check=False).returncode == 0
+    if not tracked:
+        run(['git', 'add', apk.name], cwd=REPO)
+        run(['git', '-c', 'user.name=qinglight',
+             '-c', 'user.email=qinglight@users.noreply.github.com',
+             'commit', '-m', f'补入 {apk.name} 安装包'], cwd=REPO)
+        say(f'{apk.name} 已提交入库，随主分支一并推送')
     return apk
 
 
@@ -231,11 +239,13 @@ def verify_online(ver, build, token=None, wait=True):
         try:
             r = requests.get(f'{PAGES}/version.json', timeout=20)
             d = r.json() if r.status_code == 200 else {}
-            if d.get('versionCode') == build and d.get('apk') == f'qinglight-{ver}.apk':
-                say(f'线上清单已生效：{d["versionName"]} / {d["versionCode"]}')
+            apk_ok = requests.head(f'{PAGES}/qinglight-{ver}.apk',
+                                   allow_redirects=True, timeout=20).status_code == 200
+            if d.get('versionCode') == build and d.get('apk') == f'qinglight-{ver}.apk' and apk_ok:
+                say(f'线上清单与安装包均已生效：{d["versionName"]} / {d["versionCode"]}')
                 break
         except Exception:
-            d = {}
+            pass
         if i == 0:
             try:
                 st = requests.get(f'{API}/pages', headers=h, timeout=20).json().get('status')
