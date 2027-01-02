@@ -6,7 +6,7 @@
 
 - 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
 - 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
-- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.31.8.apk`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.31.9.apk`
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
@@ -43,8 +43,8 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
-| `version.json` | 自动更新清单（当前指向 alpha 2.31.8 / versionCode 66） |
-| `qinglight-2.31.8.apk` | alpha 2.31.8（66），当前最新版，底栏硬边界与只跟 X 轴全屏不断续拖动|
+| `version.json` | 自动更新清单（当前指向 alpha 2.31.9 / versionCode 67） |
+| `qinglight-2.31.9.apk` | alpha 2.31.9（67），当前最新版，拖动到最边鼓起边界、吸附留安全距离、硬边界禁止无限滑|
 | `qinglight-2.02-SNAP-6aed40e-TEST-NOTES-DRAFT-MD-WIP.apk` | alpha 2.02（24），随手记模块全面升级 |
 | `qinglight-2.01-SNAP-2707288-TEST-EARLY-UPDATE-FAIL.apk` | alpha 2.01（23），含启动自动检测更新功能 |
 | `qinglight-2.00-SNAP-2707288-TEST-EARLY-UPDATE-PROBE.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
@@ -118,6 +118,8 @@
 
 | `source/2.31.8/` | 2.31.8 完整 Flutter 源码（底栏硬边界与只跟 X 轴全屏不断续拖动） |
 
+| `source/2.31.9/` | 2.31.9 完整 Flutter 源码（拖动到最边鼓起边界、吸附留安全距离、硬边界禁止无限滑） |
+
 ## 新增功能：启动自动检测更新
 
 - `lib/update_dialog.dart`：`UpdateChoiceDialog`，按应用主题玻璃质感展示版本号、更新内容，提供「立即更新」与「稍后更新」。
@@ -128,9 +130,9 @@
 
 ```json
 {
-  "versionCode": 66,
-  "versionName": "alpha 2.31.8",
-  "apk": "qinglight-2.31.8.apk",
+  "versionCode": 67,
+  "versionName": "alpha 2.31.9",
+  "apk": "qinglight-2.31.9.apk",
   "notes": "更新内容会显示在弹窗里"
 }
 ```
