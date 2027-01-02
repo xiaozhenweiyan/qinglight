@@ -6,7 +6,7 @@
 
 - 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
 - 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
-- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.29.2.apk`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.29.3.apk`
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
@@ -43,8 +43,8 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
-| `version.json` | 自动更新清单（当前指向 alpha 2.29.2 / versionCode 54） |
-| `qinglight-2.29.2.apk` | alpha 2.29.2（54），当前最新版，随手记灵感箱纸感统一、沙漏信息增强、折扣三模式|
+| `version.json` | 自动更新清单（当前指向 alpha 2.29.3 / versionCode 55） |
+| `qinglight-2.29.3.apk` | alpha 2.29.3（55），当前最新版，折扣件数直输、随手记全视图纸感与沙漏选中态|
 | `qinglight-2.02-SNAP-6aed40e-TEST-NOTES-DRAFT-MD-WIP.apk` | alpha 2.02（24），随手记模块全面升级 |
 | `qinglight-2.01-SNAP-2707288-TEST-EARLY-UPDATE-FAIL.apk` | alpha 2.01（23），含启动自动检测更新功能 |
 | `qinglight-2.00-SNAP-2707288-TEST-EARLY-UPDATE-PROBE.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
@@ -94,6 +94,8 @@
 
 | `source/2.29.2/` | 2.29.2 完整 Flutter 源码（随手记灵感箱纸感统一、沙漏信息增强、折扣三模式） |
 
+| `source/2.29.3/` | 2.29.3 完整 Flutter 源码（折扣件数直输、随手记全视图纸感与沙漏选中态） |
+
 ## 新增功能：启动自动检测更新
 
 - `lib/update_dialog.dart`：`UpdateChoiceDialog`，按应用主题玻璃质感展示版本号、更新内容，提供「立即更新」与「稍后更新」。
@@ -104,9 +106,9 @@
 
 ```json
 {
-  "versionCode": 54,
-  "versionName": "alpha 2.29.2",
-  "apk": "qinglight-2.29.2.apk",
+  "versionCode": 55,
+  "versionName": "alpha 2.29.3",
+  "apk": "qinglight-2.29.3.apk",
   "notes": "更新内容会显示在弹窗里"
 }
 ```
