@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23b54d08'/%3E%3Cpath d='M8 4C6.5 4 6 5 6 6.5v3.2C6 10.5 5.2 11 4 12c1.2 1 2 1.5 2 2.3v3.2C6 19 6.5 20 8 20M16 4c1.5 0 2 1 2 2.5v3.2c0 .8.8 1.3 2 2.3-1.2 1-2 1.5-2 2.3v3.2c0 1.5-.5 2.5-2 2.5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="description" content="轻light 更新日志：自动读取线上更新清单，实时展示最新版本说明并支持一键复制。" />
+<title>轻light · 更新日志</title>
+<style>
+  :root {
+    --night: #0a101c;
+    --paper: #f7f2e8;
+    --paper-2: #efe8da;
+    --paper-line: rgba(90, 70, 45, .14);
+    --ink: #22232a;
+    --ink-2: #5d5b56;
+    --light-text: #f6f2ea;
+    --light-text-2: #c9d1df;
+    --amber: #ff9f4a;
+    --amber-deep: #b54d08;
+    --radius: 22px;
+    --shadow: 0 14px 36px rgba(4, 8, 18, .30), 0 1px 2px rgba(4, 8, 18, .12);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--light-text); background: var(--night);
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.7;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(8, 13, 24, .60) 0%, rgba(8, 13, 24, .80) 52%, rgba(8, 13, 24, .90) 100%),
+      url('./assets/bg_nightscape.png') center bottom / cover no-repeat;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(880px, calc(100% - 36px)); margin-inline: auto; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(10, 16, 28, .82);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    backdrop-filter: blur(10px);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 13px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; }
+  .brand-dot {
+    width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(145deg, var(--amber), var(--amber-deep));
+    color: #fff; font-size: 15px; font-weight: 800;
+  }
+  .topbar-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .topbar-links a {
+    padding: 7px 13px; border-radius: 999px; font-size: 13px;
+    border: 1px solid rgba(255, 255, 255, .14); color: var(--light-text-2);
+    transition: .18s ease;
+  }
+  .topbar-links a:hover { color: #fff; border-color: var(--amber); }
+
+  header.hero { padding: 54px 0 26px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .16em; color: var(--amber);
+    text-transform: uppercase; font-weight: 700;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--amber); border-radius: 2px; }
+  h1 { margin: 12px 0 10px; font-size: clamp(30px, 5vw, 46px); line-height: 1.18; letter-spacing: -.02em; }
+  .subtitle { margin: 0; color: var(--light-text-2); font-size: 15px; max-width: 620px; }
+
+  .status-line {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-top: 18px; font-size: 12.5px; color: var(--light-text-2);
+  }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #7bd88f; box-shadow: 0 0 0 4px rgba(123, 216, 143, .16); }
+  .status-dot.fallback { background: var(--amber); box-shadow: 0 0 0 4px rgba(255, 159, 74, .18); }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; border: 1px solid transparent;
+    font-size: 14px; font-weight: 700; cursor: pointer; transition: .18s ease;
+    font-family: inherit;
+  }
+  .btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .btn-primary { background: linear-gradient(145deg, var(--amber), var(--amber-deep)); color: #fff; box-shadow: 0 10px 24px rgba(181, 77, 8, .32); }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-secondary { background: rgba(255, 255, 255, .06); color: var(--light-text); border-color: rgba(255, 255, 255, .16); }
+  .btn-secondary:hover { border-color: var(--amber); }
+  .btn.done { background: #2f8f57; border-color: #2f8f57; color: #fff; box-shadow: none; }
+
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; margin: 12px 0 34px;
+  }
+  .meta-card {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 16px; padding: 14px 16px;
+  }
+  .meta-card .k { display: block; font-size: 11.5px; color: var(--light-text-2); margin-bottom: 3px; }
+  .meta-card .v { font-size: 15px; font-weight: 700; word-break: break-all; }
+
+  .paper {
+    background: var(--paper); color: var(--ink);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, .5);
+    padding: 32px 34px;
+  }
+  .paper-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; padding-bottom: 18px;
+    border-bottom: 1px solid var(--paper-line); margin-bottom: 22px;
+  }
+  .paper-head h2 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  .pill {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    background: rgba(181, 77, 8, .12); color: var(--amber-deep);
+    font-size: 12px; font-weight: 700;
+  }
+  .note-lead { font-size: 15px; font-weight: 700; color: var(--amber-deep); margin: 0 0 18px; }
+  .note-group { margin: 0 0 22px; }
+  .note-group:last-child { margin-bottom: 0; }
+  .note-heading {
+    margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--ink);
+    padding-left: 10px; border-left: 3px solid var(--amber);
+  }
+  .note-list { list-style: none; margin: 0; padding: 0; }
+  .note-list li {
+    position: relative; padding: 7px 0 7px 18px; font-size: 14.5px; color: var(--ink-2);
+  }
+  .note-list li::before {
+    content: ""; position: absolute; left: 2px; top: 16px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
+  }
+  .note-line { margin: 8px 0; font-size: 14.5px; color: var(--ink-2); }
+
+  .raw-wrap { margin-top: 26px; }
+  .raw-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .raw-head strong { font-size: 13px; color: var(--ink); }
+  .raw-copy {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--paper-line);
+    background: var(--paper-2); color: var(--ink); font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .raw-copy:hover { border-color: var(--amber-deep); }
+  .raw-copy.done { background: #2f8f57; color: #fff; border-color: #2f8f57; }
+  pre#rawNotes {
+    margin: 0; padding: 16px; border-radius: 14px;
+    background: var(--paper-2); border: 1px solid var(--paper-line);
+    font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; word-break: break-word;
+    color: var(--ink-2); max-height: 340px; overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Microsoft YaHei", monospace;
+  }
+  footer { padding: 34px 0 46px; text-align: center; font-size: 12.5px; color: var(--light-text-2); }
+  footer a { color: var(--amber); }
+  @media (max-width: 600px) {
+    header.hero { padding-top: 34px; }
+    .paper { padding: 22px 20px; }
+    .actions .btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="./"><span class="brand-dot">轻</span><span>轻light · 更新日志</span></a>
+    <div class="topbar-links">
+      <a href="./">介绍页</a>
+      <a href="./web/" target="_blank" rel="noopener">网页版</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <span class="eyebrow">实时同步 · 一键复制</span>
+    <h1 id="pageTitle">轻light 更新日志</h1>
+    <p class="subtitle">本页自动读取线上更新清单，版本、安装包与更新文字会随每次发布自动变化，无需手动改页面。点一下就能把整段更新日志复制走，直接发给同学。</p>
+    <div class="status-line"><span class="status-dot" id="statusDot"></span><span id="statusText">正在读取线上更新清单…</span></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyAllBtn" type="button">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span>复制完整更新日志</span>
+      </button>
+      <button class="btn btn-secondary" id="copyVersionBtn" type="button">复制版本号</button>
+      <a class="btn btn-secondary" id="downloadLink" href="./qinglight-2.31.14.apk" download>下载最新安装包</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="meta-grid">
+    <div class="meta-card"><span class="k">最新版本</span><span class="v" id="metaVersion">读取中…</span></div>
+    <div class="meta-card"><span class="k">构建号</span><span class="v" id="metaBuild">—</span></div>
+    <div class="meta-card"><span class="k">安装包</span><span class="v" id="metaApk">—</span></div>
+    <div class="meta-card"><span class="k">安装包大小</span><span class="v" id="metaSize">—</span></div>
+  </div>
+
+  <section class="paper" aria-label="更新日志正文">
+    <div class="paper-head">
+      <h2 id="notesHeading">更新说明</h2>
+      <span class="pill" id="notesPill">实时同步</span>
+    </div>
+    <div id="notesBody">
+      <p class="note-line">正在读取线上更新说明…</p>
+    </div>
+    <div class="raw-wrap">
+      <div class="raw-head">
+        <strong>纯文本原文（与手机弹窗、更新日志一致）</strong>
+        <button class="raw-copy" id="copyRawBtn" type="button">复制原文</button>
+      </div>
+      <pre id="rawNotes">读取中…</pre>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  数据源：<a href="./version.json" target="_blank" rel="noopener">version.json</a> · 页面每 60 秒自动刷新，切回本页也会立即刷新
+</footer>
+
+<script>
+  // 静态兜底：仅在无法读取 version.json 时显示，正常情况全部由线上清单驱动
+  var FALLBACK = {
+    versionCode: 72,
+    versionName: 'alpha 2.31.14',
+    apk: 'qinglight-2.31.14.apk',
+    notes: [
+      '【alpha 2.31.14 / versionCode 72】设置页顶部固定与细节精修，逐条写清楚',
+      '',
+      '一、体验修复',
+      '1. 设置页顶部标题栏固定不动：把「设置」标题与左右快捷入口从滚动列表中抽出，改为固定顶栏，滑动时标题始终停在顶部，只有下方内容滚动。',
+      '2. 修复设置页「关于」弹层中反馈邮箱在窄屏下横向溢出的问题：邮箱文本改为自适应换行，小屏也能完整显示。',
+      '',
+      '二、稳定性与验证',
+      '1. 新增 4 项 2.31.14 专项测试（覆盖标题固定、内容滚动、关于弹层与源码守护），并同步更新历史版本断言；全量回归全部通过，静态分析无错误与警告。'
+    ].join('\n')
+  };
+
+  var state = { versionName: '', versionCode: '', apk: '', notes: '' };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function copyText(text, btn, defaultLabel) {
+    function done() {
+      var span = btn.querySelector('span') || btn;
+      var old = span.textContent;
+      span.textContent = '已复制 ✓';
+      btn.classList.add('done');
+      setTimeout(function () {
+        span.textContent = defaultLabel || old;
+        btn.classList.remove('done');
+      }, 1800);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { alert('复制失败，请手动选择下方原文复制'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function fullCopyText() {
+    return state.versionName + '（构建号 ' + state.versionCode + '）\n' +
+           '安装包：' + state.apk + '\n\n' + state.notes;
+  }
+
+  function renderNotes(notes) {
+    var body = document.getElementById('notesBody');
+    body.innerHTML = '';
+    var lines = String(notes || '').split('\n');
+    var group = null;
+    function flush() {
+      if (!group) return;
+      body.appendChild(group);
+      group = null;
+    }
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      if (/^[一二三四五六七八九十]+、/.test(line)) {
+        flush();
+        group = el('div', 'note-group');
+        group.appendChild(el('h3', 'note-heading', line));
+        var ul = el('ul', 'note-list');
+        group.appendChild(ul);
+        return;
+      }
+      if (group && /^\d+[.、]/.test(line)) {
+        group.querySelector('ul').appendChild(el('li', '', line));
+        return;
+      }
+      flush();
+      if (/^【.*】/.test(line)) {
+        body.appendChild(el('p', 'note-lead', line));
+      } else {
+        body.appendChild(el('p', 'note-line', line));
+      }
+    });
+    flush();
+  }
+
+  function apply(d, isFallback) {
+    state.versionName = d.versionName || '';
+    state.versionCode = String(d.versionCode || '');
+    state.apk = d.apk || '';
+    state.notes = d.notes || '';
+
+    document.title = '轻light · ' + (state.versionName || '更新日志');
+    document.getElementById('pageTitle').textContent = (state.versionName || '轻light') + ' 更新日志';
+    document.getElementById('notesHeading').textContent = (state.versionName || '最新') + ' 更新说明';
+    document.getElementById('notesPill').textContent = isFallback ? '内置兜底' : '实时同步 · 构建号 ' + state.versionCode;
+    document.getElementById('metaVersion').textContent = state.versionName || '—';
+    document.getElementById('metaBuild').textContent = state.versionCode || '—';
+    document.getElementById('metaApk').textContent = state.apk || '—';
+    document.getElementById('rawNotes').textContent = state.notes || '暂无更新说明';
+
+    var dot = document.getElementById('statusDot');
+    var status = document.getElementById('statusText');
+    dot.className = 'status-dot' + (isFallback ? ' fallback' : '');
+    status.textContent = isFallback
+      ? '暂未能读取线上清单，当前展示内置版本说明（稍后自动重试）'
+      : '已自动同步线上更新清单 · 每 60 秒检查一次';
+
+    var link = document.getElementById('downloadLink');
+    if (state.apk) {
+      link.setAttribute('href', './' + state.apk);
+      link.setAttribute('download', state.apk);
+    }
+    renderNotes(state.notes);
+
+    // 安装包大小异步探测，不阻塞正文展示
+    if (state.apk) {
+      fetch('./' + state.apk, { method: 'HEAD', cache: 'no-store' })
+        .then(function (r) {
+          var n = Number(r.headers.get('content-length'));
+          document.getElementById('metaSize').textContent =
+            r.ok && n > 0 ? (n / 1024 / 1024).toFixed(1) + ' 兆字节' : '—';
+        })
+        .catch(function () { document.getElementById('metaSize').textContent = '—'; });
+    }
+  }
+
+  function load() {
+    fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (d) { apply(d, false); })
+      .catch(function () { apply(FALLBACK, true); });
+  }
+
+  document.getElementById('copyAllBtn').addEventListener('click', function () {
+    copyText(fullCopyText(), this, '复制完整更新日志');
+  });
+  document.getElementById('copyRawBtn').addEventListener('click', function () {
+    copyText(state.notes, this, '复制原文');
+  });
+  document.getElementById('copyVersionBtn').addEventListener('click', function () {
+    copyText(state.versionName + '（构建号 ' + state.versionCode + '）', this, '复制版本号');
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) load();
+  });
+  setInterval(load, 60000);
+  load();
+</script>
+</body>
+</html>
