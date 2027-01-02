@@ -75,6 +75,9 @@ def read_version(src):
     pv = re.search(r'^version:\s*([0-9.]+)\+(\d+)', pub, re.M)
     if not (ver == pv.group(1) and build == gc == int(pv.group(2)) and f'{stage} {ver}' == gn):
         fail(f'版本三处不一致：dart={stage} {ver}/{build}，gradle={gn}/{gc}，pubspec={pv.group(0)}')
+    # 用户明确要求：未明确说改第二位时，第二位固定为 31，只递增第三位与构建号
+    if ver.split('.')[1] != '31':
+        fail(f'版本号第二位固定为 31（未明确要求不得改动），当前为 {ver}')
     return ver, build, f'{stage} {ver}'
 
 
