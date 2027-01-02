@@ -89,7 +89,9 @@ def guard_android_resources(src):
 
 def analyze_and_test(src):
     say('静态分析…')
-    p = run(['flutter', 'analyze'], cwd=src)
+    # flutter analyze 只要存在 info 级 lint 也会返回非零，不能按退出码判失败；
+    # 只拦截 error / warning，与项目既有验收口径一致。
+    p = run(['flutter', 'analyze'], cwd=src, check=False)
     bad = [line for line in (p.stdout + p.stderr).splitlines()
            if ' error • ' in line or ' warning • ' in line]
     if bad:
