@@ -1,6 +1,6 @@
 {
-  "versionCode": 62,
-  "versionName": "alpha 2.31.4",
-  "apk": "qinglight-2.31.4.apk",
-  "notes": ""
+  "versionCode": 63,
+  "versionName": "alpha 2.31.5",
+  "apk": "qinglight-2.31.5.apk",
+  "notes": "1. 底栏仅选中项隐藏中文显示大 SVG，未选中项保留小 SVG + 中文标签\n2. 拖动黄色圆盘时页面实时跟随移动，跨槽即切页；松手即吸附，90ms easeOut 利落回弹\n3. 个人页仅虚化自己的山水背景，顶部「个人」标题清晰不被虚化\n4. 工具「更多」改为页面内自绘纸感弹层，彻底消除异常亮黄文字下划线，统一墨线与按压反馈\n5. 保留全部下载源与双高速源并行测速策略"
 }
