@@ -1,6 +1,6 @@
 {
-  "versionCode": 61,
-  "versionName": "alpha 2.31.3",
-  "apk": "qinglight-2.31.3.apk",
-  "notes": "1. 底栏按手绘轮廓重做：54 高胶囊与直径 80 滑动圆盘用 Path.combine(union) 合成单一连体轮廓，上下鼓出 13px，同色填充与连续细描边，不再叠加异色外框\n2. 黄色高亮盘同步滑动，切换由 240ms 缩到 160ms 回弹曲线，图标淡入由 200ms 缩到 120ms，恢复以前那种利落手感\n3. 选中/未选中尺寸分层：选中图标 27 / 文字 11.5 加粗，未选中图标 19 / 文字 9.5\n4. 下载源查明原因：fastly.jsdelivr.net 缓存命中可达 10MB/s，未命中回源实测仅 323KB/s；现为其设 600KB/s 门槛，达标直接开下不测慢源，退化立即按速度测备用池\n5. 新增实测可用的 gh-proxy.org 备用镜像，原有全部镜像一个不删；GitHub Pages 实测 2.3MB/s 仍为最终兜底"
+  "versionCode": 62,
+  "versionName": "alpha 2.31.4",
+  "apk": "qinglight-2.31.4.apk",
+  "notes": ""
 }
