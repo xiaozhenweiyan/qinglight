@@ -13,7 +13,7 @@ import 'package:qinglight/widgets.dart';
 
 ToolContext _ctx(QPalette p) => ToolContext(p: p, seed: '', onToast: (_) {}, close: () {});
 
-/// 2.29.a：随手记与沙漏去塑料质感、去 AI 味专项。
+/// 2.29.1：随手记与沙漏去塑料质感、去 AI 味专项。
 /// 核心验收：纸感卡面与不对称圆角、下划线式导航、字重层级、
 /// 真实信息增量（字数 / 预计结束 / 已漏百分比）、短刻尺装饰，
 /// 且保留旧 key、旧文案与 390px 窄屏无溢出。
