@@ -3,107 +3,806 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>轻light · 下载与自动更新</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23b54d08'/%3E%3Cpath d='M8 5C6.5 5 6 6 6 7.5v2.7C6 11 5.2 11.5 4 12.5c1.2 1 2 1.5 2 2.3v2.7C6 18 6.5 19 8 19M16 5c1.5 0 2 1 2 2.5v2.7c0 .8.8 1.3 2 2.3-1.2 1-2 1.5-2 2.3v2.7c0 1.5-.5 2.5-2 2.5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="description" content="轻light：装在手机里的本地工具箱，本地原生 Android 应用，不套网页、断网可用、打开就能用。" />
+<title>轻light · 装在手机里的本地工具箱</title>
 <style>
   :root {
-    --bg: #f2f2f7; --surface: #ffffff; --field: rgba(120,120,128,.10);
-    --label: #000000; --label-2: #6e6e73; --hairline: rgba(60,60,67,.18);
-    --accent: #a84607; --accent-fill: #b54d08; --accent-on-fill: #ffffff;
+    --night: #0a101c;
+    --night-soft: #141d2e;
+    --ink: #22232a;
+    --ink-2: #5d5b56;
+    --ink-3: #8a857c;
+    --paper: #f7f2e8;
+    --paper-2: #efe8da;
+    --paper-line: rgba(90, 70, 45, .14);
+    --light-text: #f6f2ea;
+    --light-text-2: #c9d1df;
+    --amber: #ff9f4a;
+    --amber-deep: #b54d08;
+    --amber-ink: #2a1606;
+    --radius: 22px;
+    --radius-sm: 14px;
+    --shadow: 0 14px 36px rgba(4, 8, 18, .30), 0 1px 2px rgba(4, 8, 18, .12);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #000000; --surface: #1c1c1e; --field: rgba(120,120,128,.18);
-      --label: #ffffff; --label-2: #a1a1a6; --hairline: rgba(84,84,88,.55);
-      --accent: #ff9f4a; --accent-fill: #ff9f4a; --accent-on-fill: #000000;
-    }
-  }
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center;
-    background: var(--bg); color: var(--label);
-    font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    color: var(--light-text);
+    background: var(--night);
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
     -webkit-font-smoothing: antialiased;
+    line-height: 1.65;
+    overflow-x: clip;
   }
-  .wrap { width: min(440px, calc(100vw - 32px)); padding: 24px 0; }
-  .card {
-    background: var(--surface); border-radius: 20px; padding: 28px 24px 24px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 36px rgba(0,0,0,.06);
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(8, 13, 24, .58) 0%, rgba(8, 13, 24, .78) 52%, rgba(8, 13, 24, .88) 100%),
+      url('./assets/bg_nightscape.png') center bottom / cover no-repeat;
+    pointer-events: none;
   }
-  .app { display: flex; align-items: center; gap: 14px; }
-  .icon {
-    width: 60px; height: 60px; border-radius: 15px; flex: none;
-    background: linear-gradient(180deg, #d96812, #a84607);
+  a { color: inherit; }
+  .container { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* 顶部导航 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(10, 16, 28, .78);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 64px;
+  }
+  .brand-mini { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+  .brand-mini .mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--amber-deep);
     display: grid; place-items: center;
   }
-  .icon svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  h1 { font-size: 22px; line-height: 28px; letter-spacing: -.4px; margin: 0 0 3px; font-weight: 600; }
-  .sub { font-size: 13px; color: var(--label-2); margin: 0; }
+  .brand-mini .mark svg { width: 20px; height: 20px; }
+  .brand-mini strong { font-size: 17px; font-weight: 650; letter-spacing: -.3px; }
+  .topnav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+  .topnav a { font-size: 14px; color: var(--light-text-2); text-decoration: none; }
+  .topnav a:hover { color: var(--amber); }
+  .topbar .top-btn {
+    margin-left: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--amber);
+    color: var(--amber-ink);
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .topbar .top-btn:hover { background: #ffb069; }
+
+  /* 首屏 */
+  .hero { padding: 64px 0 72px; }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; letter-spacing: .08em; color: var(--amber);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--amber); }
+  .brand-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .icon-lg {
+    width: 64px; height: 64px; border-radius: 17px; flex: none;
+    background: var(--amber-deep);
+    display: grid; place-items: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+  }
+  .icon-lg svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  h1 { font-size: clamp(36px, 5vw, 52px); line-height: 1.15; letter-spacing: -1px; margin: 0; font-weight: 700; }
+  .slogan {
+    font-size: clamp(19px, 2.3vw, 24px);
+    line-height: 1.55;
+    margin: 0 0 14px;
+    font-weight: 600;
+    color: var(--light-text);
+  }
+  .hero-desc { font-size: 15px; color: var(--light-text-2); margin: 0 0 28px; max-width: 56ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 54px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--amber);
+    color: var(--amber-ink);
+    font-size: 16px; font-weight: 700;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #ffb069; }
+  .btn-primary:active { opacity: .86; }
+  .btn-primary svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 54px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: var(--light-text);
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, .13); }
+  .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; }
   .badge {
-    margin-left: auto; padding: 4px 10px; border-radius: 999px;
-    background: var(--field); color: var(--accent); font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(255, 159, 74, .16);
+    border: 1px solid rgba(255, 159, 74, .45);
+    color: var(--amber);
+    font-size: 13px; font-weight: 650;
+    font-variant-numeric: tabular-nums;
   }
-  .meta { margin: 22px 0 0; border-top: 1px solid var(--hairline); }
-  .kv { display: flex; align-items: center; height: 44px; font-size: 14px; border-bottom: 1px solid var(--hairline); }
-  .kv span:first-child { color: var(--label-2); }
-  .kv span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
-  .dl {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; min-height: 48px; margin-top: 20px; border-radius: 999px;
-    background: var(--accent-fill); color: var(--accent-on-fill); text-decoration: none;
-    font-size: 16px; font-weight: 600; letter-spacing: -.2px;
+  .hero-hint { font-size: 13px; color: var(--light-text-2); }
+
+  /* 首屏右侧概览卡 */
+  .hero-panel {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, .55);
   }
-  .dl.secondary { background: var(--field); color: var(--label); font-size: 14px; min-height: 44px; margin-top: 10px; }
-  .dl:active { opacity: .8; }
-  .dl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .note { font-size: 12px; line-height: 19px; color: var(--label-2); margin: 16px 4px 0; }
-  .note b { color: var(--label); font-weight: 600; }
-  .steps { margin: 8px 0 0; padding-left: 18px; }
-  .steps li { margin: 4px 0; }
-  code { background: var(--field); padding: 1px 5px; border-radius: 5px; font-size: 11px; }
+  .hero-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--paper-line); }
+  .hero-panel-head strong { font-size: 16px; font-weight: 650; }
+  .hero-panel-head span { font-size: 12px; color: var(--amber-deep); font-weight: 600; }
+  .nav-preview { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 18px 0; }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 12px 4px;
+    border-radius: 13px;
+    background: var(--paper-2);
+    font-size: 12px; color: var(--ink-2);
+    text-align: center;
+  }
+  .nav-item.active { background: rgba(181, 77, 8, .12); color: var(--amber-deep); font-weight: 650; }
+  .nav-item svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .panel-rows { border-top: 1px solid var(--paper-line); }
+  .panel-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--paper-line); font-size: 13px; }
+  .panel-row:last-child { border-bottom: 0; }
+  .panel-row span:first-child { color: var(--ink-2); }
+  .panel-row span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .panel-foot { margin-top: 12px; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+
+  /* 通用区块 */
+  .section { padding: 56px 0; }
+  .section-head { margin-bottom: 26px; }
+  .section-kicker { font-size: 12px; letter-spacing: .12em; color: var(--amber); font-weight: 650; margin-bottom: 6px; }
+  .section-title { font-size: clamp(24px, 3vw, 30px); line-height: 1.3; margin: 0 0 8px; font-weight: 700; letter-spacing: -.5px; }
+  .section-sub { font-size: 14px; color: var(--light-text-2); margin: 0; max-width: 72ch; }
+  .paper {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, .55);
+    box-shadow: var(--shadow);
+  }
+
+  /* 产品特色 */
+  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .feature {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 22px;
+  }
+  .feature-num {
+    flex: none; width: 32px; height: 32px; border-radius: 10px;
+    background: rgba(181, 77, 8, .12);
+    color: var(--amber-deep);
+    display: grid; place-items: center;
+    font-size: 13px; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .feature h3 { font-size: 16px; line-height: 1.4; margin: 0 0 5px; font-weight: 650; }
+  .feature p { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); margin: 0; }
+
+  /* 工具矩阵 */
+  .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tool-group { padding: 20px 22px; }
+  .tool-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--paper-line); }
+  .tool-group-head h3 { font-size: 16px; font-weight: 650; margin: 0; }
+  .tool-group-head span { font-size: 12px; color: var(--amber-deep); font-weight: 600; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--paper-2);
+    font-size: 13px; color: var(--ink);
+    line-height: 1.4;
+  }
+  .chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--amber-deep); flex: none; }
+  .tools-foot { margin-top: 14px; font-size: 13px; color: var(--light-text-2); }
+  .tools-foot code { background: rgba(255, 255, 255, .1); padding: 2px 6px; border-radius: 5px; font-size: 12px; }
+
+  /* 更新内容 */
+  .notes-card { padding: 26px 28px; }
+  .notes-card + .notes-card { margin-top: 16px; }
+  .notes-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--paper-line); margin-bottom: 18px; }
+  .notes-top strong { font-size: 17px; font-weight: 650; }
+  .notes-status { font-size: 12px; color: var(--amber-deep); }
+  .note-lead {
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(181, 77, 8, .10);
+    color: var(--amber-deep);
+    font-size: 14px; font-weight: 650;
+    margin: 0 0 20px;
+  }
+  .note-group { margin: 0 0 20px; }
+  .note-group:last-child { margin-bottom: 0; }
+  .note-heading {
+    font-size: 15px; font-weight: 700;
+    color: var(--ink);
+    padding-left: 12px;
+    border-left: 3px solid var(--amber-deep);
+    margin: 0 0 10px;
+    line-height: 1.5;
+  }
+  .note-list { list-style: none; margin: 0; padding: 0; }
+  .note-list li {
+    position: relative;
+    padding-left: 18px;
+    margin: 0 0 8px;
+    font-size: 13.5px; line-height: 1.75;
+    color: var(--ink-2);
+  }
+  .note-list li::before {
+    content: ""; position: absolute; left: 2px; top: .72em;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--amber-deep);
+  }
+  .note-p { font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; }
+  .notes-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--paper-line); }
+  .text-link { font-size: 13px; color: var(--amber-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* 安装与自动更新 */
+  .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .guide-card { padding: 22px 24px; }
+  .guide-card.wide { grid-column: 1 / -1; }
+  .guide-card h3 { font-size: 16px; font-weight: 650; margin: 0 0 10px; color: var(--ink); }
+  .guide-card ol, .guide-card ul { margin: 0; padding-left: 20px; }
+  .guide-card li { font-size: 13.5px; line-height: 1.75; color: var(--ink-2); margin: 0 0 6px; }
+  .guide-card li:last-child { margin-bottom: 0; }
+  .guide-card b { color: var(--ink); font-weight: 650; }
+  .guide-card code { background: var(--paper-2); padding: 1px 5px; border-radius: 5px; font-size: 12px; overflow-wrap: anywhere; }
+  .guide-card a { color: var(--amber-deep); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .flow-step { padding: 12px 13px; border-radius: var(--radius-sm); background: var(--paper-2); }
+  .flow-step span { display: block; font-size: 11px; color: var(--amber-deep); font-weight: 700; margin-bottom: 4px; }
+  .flow-step strong { display: block; font-size: 13px; color: var(--ink); line-height: 1.4; }
+
+  /* 页脚 */
+  .footer { margin-top: 32px; padding: 36px 0 48px; border-top: 1px solid rgba(255, 255, 255, .1); }
+  .footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px; }
+  .footer-brand strong { display: block; font-size: 18px; margin-bottom: 6px; }
+  .footer-brand p { font-size: 13px; color: var(--light-text-2); margin: 0; }
+  .footer-links { display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+  .footer-links a { color: var(--light-text-2); text-decoration: none; overflow-wrap: anywhere; }
+  .footer-links a:hover { color: var(--amber); }
+  .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .copy-btn {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 159, 74, .5);
+    background: rgba(255, 159, 74, .12);
+    color: var(--amber);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: rgba(255, 159, 74, .2); }
+  .footer-bottom { width: 100%; margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 12px; color: var(--light-text-2); }
+
+  @media (max-width: 860px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+    .hero { padding: 44px 0 48px; }
+    .hero-panel { max-width: 520px; }
+    .feature-grid, .tool-grid, .guide-grid { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .container { width: calc(100% - 28px); }
+    .topnav { display: none; }
+    .topbar .top-btn { margin-left: auto; padding: 8px 14px; font-size: 13px; }
+    .hero-actions .btn-primary, .hero-actions .btn-secondary { width: 100%; }
+    .section { padding: 40px 0; }
+    .feature, .tool-group, .guide-card { padding: 18px; }
+    .notes-card { padding: 20px 18px; }
+    .nav-preview { gap: 4px; }
+    .nav-item { font-size: 11px; padding: 10px 2px; }
+    .hero-panel { padding: 18px; }
+    .footer-inner { flex-direction: column; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="card">
-    <div class="app">
-      <div class="icon">
-        <svg viewBox="0 0 24 24"><path d="M8 4C6.5 4 6 5 6 6.5v3.2C6 10.5 5.2 11 4 12c1.2 1 2 1.5 2 2.3v3.2C6 19 6.5 20 8 20M16 4c1.5 0 2 1 2 2.5v3.2c0 .8.8 1.3 2 2.3-1.2 1-2 1.5-2 2.3v3.2c0 1.5-.5 2.5-2 2.5"/><circle cx="12" cy="12" r="1"/></svg>
-      </div>
-      <div>
-        <h1>轻light</h1>
-        <p class="sub">把常用小工具，放进一个安静的地方</p>
-      </div>
-      <span class="badge">自动更新</span>
-    </div>
-    <div class="meta">
-      <div class="kv"><span>最新版本</span><span>alpha 2.31.11（69）</span></div>
-      <div class="kv"><span>上一版本</span><span>alpha 2.02（24）</span></div>
-      <div class="kv"><span>安装包</span><span id="size">Android APK</span></div>
-      <div class="kv"><span>系统要求</span><span>Android 5.0 及以上</span></div>
-    </div>
-    <a class="dl" href="./qinglight-2.31.11.apk" download="qinglight-alpha-2.31.11.apk">
-      <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
-      下载最新版 2.31.11
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand-mini" href="#top" aria-label="轻light 首页">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4C6.5 4 6 5 6 6.5v3.2C6 10.5 5.2 11 4 12c1.2 1 2 1.5 2 2.3v3.2C6 19 6.5 20 8 20M16 4c1.5 0 2 1 2 2.5v3.2c0 .8.8 1.3 2 2.3-1.2 1-2 1.5-2 2.3v3.2c0 1.5-.5 2.5-2 2.5"/><circle cx="12" cy="12" r="1"/></svg>
+      </span>
+      <strong>轻light</strong>
     </a>
-    <a class="dl secondary" href="./qinglight-2.02.apk" download="qinglight-alpha-2.02.apk">
-      <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
-      下载 2.02（上一版）
-    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#features">产品特色</a>
+      <a href="#tools">工具矩阵</a>
+      <a href="#updates">最新更新</a>
+      <a href="#install">安装与更新</a>
+    </nav>
+    <a class="top-btn" href="#download">获取应用</a>
   </div>
-  <p class="note">
-    <b>自动更新怎么用</b>
-    <ol class="steps">
-      <li>先安装 <code>alpha 2.02 / 2.03 / 2.04 / 2.05 / 2.06 / 2.07 / 2.08 / 2.09 / 2.10 / 2.11 / 2.12</code>：它已接入本页 <code>version.json</code>，启动时会自动检测更新。</li>
-      <li>每次打开软件会自动检查版本；发现有新版本时弹窗显示更新内容，可选「立即更新」或「稍后更新」。</li>
-      <li>选择「立即更新」会自动下载 <code>alpha 2.31.11</code> 并拉起安装，同签名可直接覆盖。</li>
-    </ol>
-  </p>
-</div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">Android 本地原生应用</div>
+        <div class="brand-hero">
+          <div class="icon-lg" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 4C6.5 4 6 5 6 6.5v3.2C6 10.5 5.2 11 4 12c1.2 1 2 1.5 2 2.3v3.2C6 19 6.5 20 8 20M16 4c1.5 0 2 1 2 2.5v3.2c0 .8.8 1.3 2 2.3-1.2 1-2 1.5-2 2.3v3.2c0 1.5-.5 2.5-2 2.5"/><circle cx="12" cy="12" r="1"/></svg>
+          </div>
+          <h1 id="hero-title">轻light</h1>
+        </div>
+        <p class="slogan">装在手机里的本地工具箱：不套网页、断网可用、打开就能用</p>
+        <p class="hero-desc">把随手记、文本处理、编码换算、计时、设计配色与图像转化收进一个安静的应用里。所有计算都在本机完成，不依赖网页加载，也不把你的内容上传到别处。</p>
+        <div class="hero-actions" id="download">
+          <a class="btn-primary" id="downloadBtn" href="./qinglight-2.31.12.apk" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+            <span id="downloadBtnText">下载 2.31.12 安装包</span>
+          </a>
+          <a class="btn-secondary" href="#updates">查看最新更新</a>
+        </div>
+        <div class="hero-meta">
+          <span class="badge" id="versionBadge">alpha 2.31.12 · versionCode 70</span>
+          <span class="hero-hint">同签名可直接覆盖安装，无需卸载旧版</span>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="应用概览">
+        <div class="hero-panel-head">
+          <strong>五项导航 · 打开即用</strong>
+          <span>本地原生</span>
+        </div>
+        <div class="nav-preview" aria-hidden="true">
+          <div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>搜索</div>
+          <div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>冲浪</div>
+          <div class="nav-item active"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>工具</div>
+          <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg>设置</div>
+          <div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.3-3.5 4-5 7-5s5.7 1.5 7 5"/></svg>个人</div>
+        </div>
+        <div class="panel-rows">
+          <div class="panel-row"><span>最新版本</span><span id="metaVersion">alpha 2.31.12（70）</span></div>
+          <div class="panel-row"><span>安装包大小</span><span id="metaSize">Android APK</span></div>
+          <div class="panel-row"><span>内置工具</span><span>29 项 · 7 类</span></div>
+          <div class="panel-row"><span>系统要求</span><span>Android 5.0 及以上</span></div>
+        </div>
+        <p class="panel-foot">仅「冲浪」页打开网址时才显示网页；其余界面与工具均为本地原生运行。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">产品特色</div>
+        <h2 class="section-title" id="features-title">轻，但不将就</h2>
+        <p class="section-sub">围绕「随手打开、几秒用完」打磨的本地体验，没有启动广告，也没有为了热闹堆起来的花哨效果。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="paper feature">
+          <span class="feature-num">01</span>
+          <div><h3>本地原生 Android 应用</h3><p>不是网页套壳，不需要先联网加载页面。仅「冲浪」页打开网址时才显示网页，其他功能与数据都在手机本地运行。</p></div>
+        </article>
+        <article class="paper feature">
+          <span class="feature-num">02</span>
+          <div><h3>五项导航，各归其位</h3><p>搜索 / 冲浪 / 工具 / 设置 / 个人。工具页支持「最近」子入口，常用工具不用每次翻找；搜索既能找工具，也能识别粘贴内容。</p></div>
+        </article>
+        <article class="paper feature">
+          <span class="feature-num">03</span>
+          <div><h3>吸顶快捷目录与全量索引</h3><p>工具页顶部常驻分类胶囊，滚到哪都能一键跳转；点「目录」打开全量索引，置顶「最近使用」，一屏看全部分类与工具，点开即用。</p></div>
+        </article>
+        <article class="paper feature">
+          <span class="feature-num">04</span>
+          <div><h3>三种排列与对齐可设</h3><p>网格 / 胶囊 / 双列自由切换，网格对齐支持居中、左对齐、右对齐；标题、图标与说明同步对齐，设置即时保存。</p></div>
+        </article>
+        <article class="paper feature">
+          <span class="feature-num">05</span>
+          <div><h3>分类内长按拖动排序</h3><p>长按任意工具格即可在同分类内实时换位，三种排列都支持；松手后自定义顺序写入本地存储，下次打开仍保持。</p></div>
+        </article>
+        <article class="paper feature">
+          <span class="feature-num">06</span>
+          <div><h3>深浅色与自定义主题色</h3><p>深浅色随系统或手动切换，提供自动配色与多款主题色；夜空山景背景可叠加蒙版只压暗背景，不模糊卡片与文字。</p></div>
+        </article>
+        <article class="paper feature">
+          <span class="feature-num">07</span>
+          <div><h3>启动自动检测更新</h3><p>每次打开自动读取更新清单，发现新版本才提示。先测高速源，逐级备用，GitHub Pages 兜底；慢源保留备用，不删任何一条下载通道。</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">工具矩阵</div>
+        <h2 class="section-title" id="tools-title">29 项内置工具，按场景分好类</h2>
+        <p class="section-sub">下面列出了当前注册中心的真实工具名单；新版本增加工具时，应用内会自动进入对应分类与搜索索引。</p>
+      </div>
+      <div class="tool-grid">
+        <article class="paper tool-group">
+          <div class="tool-group-head"><h3>日常</h3><span>6 项</span></div>
+          <div class="chips">
+            <span class="chip">随手记</span><span class="chip">计时与秒表</span><span class="chip">折扣计算</span>
+            <span class="chip">BMI 计算</span><span class="chip">金额大写</span><span class="chip">番茄钟</span>
+          </div>
+        </article>
+        <article class="paper tool-group">
+          <div class="tool-group-head"><h3>文本</h3><span>8 项</span></div>
+          <div class="chips">
+            <span class="chip">JSON 格式化</span><span class="chip">字数统计</span><span class="chip">大小写转换</span>
+            <span class="chip">文本反转</span><span class="chip">清理空行</span><span class="chip">文本去重</span>
+            <span class="chip">文本替换</span><span class="chip">行号标注</span>
+          </div>
+        </article>
+        <article class="paper tool-group">
+          <div class="tool-group-head"><h3>编码</h3><span>4 项</span></div>
+          <div class="chips">
+            <span class="chip">Base64</span><span class="chip">URL 编解码</span><span class="chip">十六进制</span><span class="chip">摩斯电码</span>
+          </div>
+        </article>
+        <article class="paper tool-group">
+          <div class="tool-group-head"><h3>时间</h3><span>2 项</span></div>
+          <div class="chips">
+            <span class="chip">时间戳</span><span class="chip">日期间隔</span>
+          </div>
+        </article>
+        <article class="paper tool-group">
+          <div class="tool-group-head"><h3>计算</h3><span>3 项</span></div>
+          <div class="chips">
+            <span class="chip">计算器</span><span class="chip">百分比</span><span class="chip">单位换算</span>
+          </div>
+        </article>
+        <article class="paper tool-group">
+          <div class="tool-group-head"><h3>设计</h3><span>3 项</span></div>
+          <div class="chips">
+            <span class="chip">颜色调色台</span><span class="chip">像素转化</span><span class="chip">拼豆转化</span>
+          </div>
+        </article>
+        <article class="paper tool-group">
+          <div class="tool-group-head"><h3>效率</h3><span>3 项</span></div>
+          <div class="chips">
+            <span class="chip">密码生成</span><span class="chip">随机抽选</span><span class="chip">AA 分账</span>
+          </div>
+        </article>
+      </div>
+      <p class="tools-foot">工具清单对应源码 <code>source/2.31.12/lib/tool_bundle.dart</code> 的注册内容；各版本完整源码见仓库 <code>source/&lt;版本号&gt;/</code> 目录。</p>
+    </div>
+  </section>
+
+  <section class="section" id="updates" aria-labelledby="updates-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">最新更新</div>
+        <h2 class="section-title" id="updates-title">这一版改了什么</h2>
+        <p class="section-sub">按「同学反馈」与「体验修复」逐条列出 alpha 2.31.12 的更新；页面同时实时读取 <code>version.json</code>，发布后自动切换为清单中的最新版本说明。</p>
+      </div>
+      <div class="paper notes-card" id="releaseNotesCard">
+        <div class="notes-top">
+          <strong>alpha 2.31.12 更新说明</strong>
+          <span class="notes-status">同学反馈 · 体验修复 · versionCode 70</span>
+        </div>
+        <p class="note-lead">【alpha 2.31.12 / versionCode 70】同学反馈落地与体验修复，逐条写清楚</p>
+        <div class="note-group">
+          <h3 class="note-heading">一、同学反馈</h3>
+          <ul class="note-list">
+            <li>颜色转换与互补色合并为「颜色调色台」：新增 HEX / RGB 直接输入调色、色轮与预设色，知道色号的人可以直接输入并直观看到颜色效果；原色、互补色、灰度色一键复制，同步展示 HEX / RGB / HSL 完整色值。</li>
+            <li>新增「像素转化」：从相册选图后生成无锯齿像素画，可直接保存到相册。</li>
+            <li>新增「拼豆转化」：从相册选图后按 38 色拼豆色板映射成带色号的图纸，输出色号用量清单，支持一键复制与保存图纸。</li>
+          </ul>
+        </div>
+        <div class="note-group">
+          <h3 class="note-heading">二、体验修复</h3>
+          <ul class="note-list">
+            <li>修复工具页吸顶栏黑块：改为上深下透的柔和渐变蒙版，不再用实底黑块盖住背景。</li>
+            <li>修复网格对齐对不满一行工具无效的问题：按等分弹性留白逐行排布，左对齐 / 居中 / 右对齐对不满一行的分类也真正生效。</li>
+            <li>移除分类左侧竖线，分类标题与内容更干净利落。</li>
+            <li>修复底部导航黄色圆盘移动时的轻微矩形亮块：改为柔和椭圆尾迹，拖动与吸附手感不受影响。</li>
+            <li>修复扫码强制横屏：改为专属竖屏扫码界面并美化，采用深色暖橙主题，带返回与照明按钮。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="paper notes-card" id="manifestNotesCard">
+        <div class="notes-top">
+          <strong id="notesTitle">版本清单实时内容</strong>
+          <span class="notes-status" id="notesStatus">等待读取清单…</span>
+        </div>
+        <div id="notesBody" aria-live="polite"></div>
+        <div class="notes-links">
+          <a class="text-link" href="./version.json" target="_blank" rel="noopener">查看版本清单 version.json</a>
+          <a class="text-link" href="#download">返回下载</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">安装与自动更新</div>
+        <h2 class="section-title" id="install-title">装上之后，更新交给我们</h2>
+        <p class="section-sub">网页下载是入口，应用内更新是常态；下载链路带测速与逐级降级，尽量不让一次更新卡在某个源上。</p>
+      </div>
+      <div class="guide-grid">
+        <article class="paper guide-card">
+          <h3>网页下载安装</h3>
+          <ol>
+            <li>点上方下载按钮获取最新版 APK（也可直接访问 <code>version.json</code> 查看清单）。</li>
+            <li>在手机上打开安装包并允许安装未知来源应用。</li>
+            <li>与已装版本使用<b>同一个签名</b>，可直接覆盖安装，无需卸载，笔记与设置会保留。</li>
+          </ol>
+        </article>
+        <article class="paper guide-card">
+          <h3>应用内检查更新</h3>
+          <ol>
+            <li>启动应用后会自动请求 <code>version.json</code>，发现新版本才弹窗显示版本号与逐条更新说明。</li>
+            <li>可选择「立即更新」或「稍后更新」；设置页也保留「检查更新」入口。</li>
+            <li>下载完成后拉起系统安装器，同签名直接覆盖。</li>
+          </ol>
+        </article>
+        <article class="paper guide-card wide">
+          <h3>多源测速与逐级备用策略</h3>
+          <ul>
+            <li><b>先测高速源：</b>并行测速两个高速镜像，达到速度门槛即直接开下，不打扰备用源。</li>
+            <li><b>逐级备用、慢源保留：</b>高速源未达标时测速其余备用源，按实测速度优先排序；慢源仍留在备用池里，一个都不删。</li>
+            <li><b>Pages 兜底：</b>GitHub Pages 固定排在最后，作为最稳的终极兜底；清单本身也有镜像兜底。</li>
+            <li><b>实时切源：</b>下载中若连续约 4 秒零字节、或首轮 12 秒内不足 384 KB，就按测速顺序降级换源。</li>
+          </ul>
+          <div class="flow" aria-label="下载源顺序示意">
+            <div class="flow-step"><span>第一步</span><strong>双高速源并行测速</strong></div>
+            <div class="flow-step"><span>第二步</span><strong>备用镜像按速排序</strong></div>
+            <div class="flow-step"><span>第三步</span><strong>慢源保留逐级降级</strong></div>
+            <div class="flow-step"><span>兜底</span><strong>GitHub Pages 稳定下载</strong></div>
+          </div>
+        </article>
+        <article class="paper guide-card">
+          <h3>版本号第三位数字递增规则</h3>
+          <ul>
+            <li>同一大版本内的连续迭代写在第三位，如 <code>2.29.1</code>、<code>2.31.12</code>，按发布次序逐个递增，<code>versionCode</code> 同步递增。</li>
+            <li>曾经试过字母第三位（如 <code>2.29.a</code>），已撤回并统一为数字，便于排序与自动比对。</li>
+          </ul>
+        </article>
+        <article class="paper guide-card">
+          <h3>源码目录与仓库地址</h3>
+          <ul>
+            <li><code>source/&lt;版本号&gt;/</code> 保存各版本完整 Flutter 源码，<code>lib/registry.dart</code> 与 <code>lib/tool_bundle.dart</code> 是工具注册中心。</li>
+            <li>仓库：<a href="https://github.com/xiaozhenweiyan/qinglight" target="_blank" rel="noopener">https://github.com/xiaozhenweiyan/qinglight</a></li>
+            <li>软件地址：<a href="https://xiaozhenweiyan.github.io/qinglight/" target="_blank" rel="noopener">https://xiaozhenweiyan.github.io/qinglight/</a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>轻light</strong>
+      <p>把常用小工具，放进一个安静的地方。</p>
+    </div>
+    <div class="footer-links">
+      <div class="email-row">
+        <span>反馈邮箱：</span>
+        <a id="feedbackEmail" href="mailto:xiaozhen.weiyan@gmail.com">xiaozhen.weiyan@gmail.com</a>
+        <button class="copy-btn" id="copyEmail" type="button">复制邮箱</button>
+      </div>
+      <a href="https://github.com/xiaozhenweiyan/qinglight" target="_blank" rel="noopener">GitHub 仓库 · xiaozhenweiyan/qinglight</a>
+      <a href="https://xiaozhenweiyan.github.io/qinglight/" target="_blank" rel="noopener">软件地址 · xiaozhenweiyan.github.io/qinglight/</a>
+    </div>
+    <div class="footer-bottom">轻light · 本地原生 Android 工具箱 · 问题与建议欢迎发邮件反馈</div>
+  </div>
+</footer>
+
 <script>
-fetch('', { method: 'HEAD' }).then(r => {
-  const n = Number(r.headers.get('content-length'));
-  if (n) document.getElementById('size').textContent = (n / 1024 / 1024).toFixed(1) + ' MB';
-}).catch(() => {});
+(function () {
+  'use strict';
+
+  // 页面内置的 2.31.12 更新说明：清单尚未发布到 2.31.12 或无法读取 version.json 时展示。
+  var RELEASE_VERSION = [2, 31, 12];
+  var RELEASE_NOTES = [
+    '【alpha 2.31.12 / versionCode 70】同学反馈落地与体验修复，逐条写清楚',
+    '一、同学反馈',
+    '1. 颜色转换与互补色合并为「颜色调色台」：新增 HEX / RGB 直接输入调色、色轮与预设色，知道色号的人可以直接输入并直观看到颜色效果；原色、互补色、灰度色一键复制，同步展示 HEX / RGB / HSL 完整色值。',
+    '2. 新增「像素转化」：从相册选图后生成无锯齿像素画，可直接保存到相册。',
+    '3. 新增「拼豆转化」：从相册选图后按 38 色拼豆色板映射成带色号的图纸，输出色号用量清单，支持一键复制与保存图纸。',
+    '二、体验修复',
+    '1. 修复工具页吸顶栏黑块：改为上深下透的柔和渐变蒙版，不再用实底黑块盖住背景。',
+    '2. 修复网格对齐对不满一行工具无效的问题：按等分弹性留白逐行排布，左对齐 / 居中 / 右对齐对不满一行的分类也真正生效。',
+    '3. 移除分类左侧竖线，分类标题与内容更干净利落。',
+    '4. 修复底部导航黄色圆盘移动时的轻微矩形亮块：改为柔和椭圆尾迹，拖动与吸附手感不受影响。',
+    '5. 修复扫码强制横屏：改为专属竖屏扫码界面并美化，采用深色暖橙主题，带返回与照明按钮。'
+  ].join('\n');
+
+  // 静态兜底：仅在无法读取 ./version.json（如 file:// 本地打开）时生效。
+  var FALLBACK = {
+    apk: './qinglight-2.31.12.apk',
+    notes: RELEASE_NOTES
+  };
+
+  var downloadBtn = document.getElementById('downloadBtn');
+  var downloadBtnText = document.getElementById('downloadBtnText');
+  var versionBadge = document.getElementById('versionBadge');
+  var metaVersion = document.getElementById('metaVersion');
+  var metaSize = document.getElementById('metaSize');
+  var releaseNotesCard = document.getElementById('releaseNotesCard');
+  var notesTitle = document.getElementById('notesTitle');
+  var notesStatus = document.getElementById('notesStatus');
+  var notesBody = document.getElementById('notesBody');
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // 把 version.json 的 notes 按「标题行 / 中文序号小节 / 数字条目」排版，全部用 textContent 写入。
+  function renderNotes(raw) {
+    notesBody.textContent = '';
+    var lines = String(raw || '').split(/\r?\n/);
+    var currentList = null;
+    lines.forEach(function (line) {
+      var text = line.trim();
+      if (!text) return;
+      if (/^【/.test(text)) {
+        currentList = null;
+        notesBody.appendChild(el('p', 'note-lead', text));
+      } else if (/^[一二三四五六七八九十百]+、/.test(text)) {
+        currentList = null;
+        var group = el('div', 'note-group');
+        group.appendChild(el('h3', 'note-heading', text));
+        notesBody.appendChild(group);
+      } else if (/^\d+\s*[.、)]\s*/.test(text)) {
+        if (!currentList) {
+          var wrap = el('div', 'note-group');
+          currentList = el('ul', 'note-list');
+          wrap.appendChild(currentList);
+          notesBody.appendChild(wrap);
+        }
+        currentList.appendChild(el('li', '', text.replace(/^\d+\s*[.、)]\s*/, '')));
+      } else {
+        currentList = null;
+        notesBody.appendChild(el('p', 'note-p', text));
+      }
+    });
+    if (!notesBody.childNodes.length) {
+      notesBody.appendChild(el('p', 'note-p', '本版暂无详细更新说明，请查看 version.json 版本清单。'));
+    }
+  }
+
+  function probeSize(apkName) {
+    if (!/^https?:$/.test(location.protocol)) return;
+    fetch('./' + encodeURIComponent(apkName), { method: 'HEAD' })
+      .then(function (res) {
+        var n = Number(res.headers.get('content-length'));
+        if (n > 0) metaSize.textContent = (n / 1024 / 1024).toFixed(1) + ' MB';
+      })
+      .catch(function () {});
+  }
+
+  function versionTuple(name) {
+    var m = String(name || '').match(/(\d+)(?:\.(\d+))?(?:\.(\d+))?/);
+    return m ? [Number(m[1]) || 0, Number(m[2]) || 0, Number(m[3]) || 0] : [0, 0, 0];
+  }
+
+  function atLeast(a, b) {
+    for (var i = 0; i < b.length; i++) {
+      if (a[i] !== b[i]) return a[i] > b[i];
+    }
+    return true;
+  }
+
+  function applyFallback() {
+    releaseNotesCard.hidden = true;
+    downloadBtn.href = FALLBACK.apk;
+    downloadBtn.setAttribute('download', 'qinglight-2.31.12.apk');
+    downloadBtnText.textContent = '下载 2.31.12（静态兜底）';
+    versionBadge.textContent = 'alpha 2.31.12 · versionCode 70 · 静态兜底';
+    metaVersion.textContent = 'alpha 2.31.12（70）';
+    notesTitle.textContent = '更新说明 · alpha 2.31.12（静态兜底）';
+    notesStatus.textContent = '未能实时读取清单 · 已显示页面内置说明';
+    renderNotes(FALLBACK.notes);
+  }
+
+  function loadVersion() {
+    fetch('./version.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var name = String(data.versionName || '').trim();
+        var code = Number(data.versionCode);
+        var apk = String(data.apk || '').trim();
+        if (!name || !/^[A-Za-z0-9][A-Za-z0-9._-]*\.apk$/.test(apk)) {
+          throw new Error('清单字段不完整');
+        }
+        var releaseReady = atLeast(versionTuple(name), RELEASE_VERSION);
+        releaseNotesCard.hidden = releaseReady;
+        downloadBtn.href = './' + encodeURIComponent(apk);
+        downloadBtn.setAttribute('download', apk);
+        downloadBtnText.textContent = '下载最新版 ' + name.replace(/^alpha\s*/i, '');
+        versionBadge.textContent = name + (code > 0 ? ' · versionCode ' + code : '');
+        metaVersion.textContent = name + (code > 0 ? '（' + code + '）' : '');
+        notesTitle.textContent = releaseReady ? '更新说明 · ' + name : '版本清单实时内容 · ' + name;
+        notesStatus.textContent = '已从 version.json 实时读取';
+        renderNotes(data.notes || '');
+        probeSize(apk);
+      })
+      .catch(applyFallback);
+  }
+
+  loadVersion();
+
+  var copyBtn = document.getElementById('copyEmail');
+  var email = document.getElementById('feedbackEmail').textContent.trim();
+  copyBtn.addEventListener('click', function () {
+    function done() {
+      copyBtn.textContent = '已复制';
+      setTimeout(function () { copyBtn.textContent = '复制邮箱'; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done).catch(function () {
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+})();
 </script>
 </body>
 </html>
