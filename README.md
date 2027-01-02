@@ -6,7 +6,7 @@
 
 - 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
 - 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
-- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.31.12.apk`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.31.13.apk`
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
@@ -43,8 +43,8 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
-| `version.json` | 自动更新清单（当前指向 alpha 2.31.12 / versionCode 70） |
-| `qinglight-2.31.12.apk` | alpha 2.31.12（70），当前最新版，颜色转换与互补色合并为颜色调色台并支持 HEX/RGB、新增像素转化与拼豆转化、修复工具页黑块与不满行对齐、移除分类竖线、修复底栏矩形亮块与扫码横屏 |
+| `version.json` | 自动更新清单（当前指向 alpha 2.31.13 / versionCode 71） |
+| `qinglight-2.31.13.apk` | alpha 2.31.13（71），当前最新版，修复左右对齐连带改变按钮内部排版、更新下载小窗偏上、设置页两个标题与两套背景 |
 | `qinglight-2.31.11.apk` | alpha 2.31.11（69），新增吸顶快捷目录与网格对齐、设置页背景加蒙版与关于、文本工具全面升级、分类内拖动排序 |
 | `qinglight-2.02-SNAP-6aed40e-TEST-NOTES-DRAFT-MD-WIP.apk` | alpha 2.02（24），随手记模块全面升级 |
 | `qinglight-2.01-SNAP-2707288-TEST-EARLY-UPDATE-FAIL.apk` | alpha 2.01（23），含启动自动检测更新功能 |
@@ -125,7 +125,7 @@
 
 | `source/2.31.11/` | 2.31.11 完整 Flutter 源码（新增吸顶快捷目录与网格对齐、设置页背景加蒙版与关于、文本工具全面升级、分类内拖动排序） |
 
-| `source/2.31.12/` | 2.31.12 完整 Flutter 源码（颜色调色台合并并支持 HEX/RGB、新增像素转化与拼豆转化、竖屏美化扫码、吸顶渐变与对齐/竖线/底栏尾迹修复） |
+| `source/2.31.13/` | 2.31.13 完整 Flutter 源码（颜色调色台合并并支持 HEX/RGB、新增像素转化与拼豆转化、竖屏美化扫码、吸顶渐变与对齐/竖线/底栏尾迹修复） |
 
 ## 新增功能：启动自动检测更新
 
@@ -137,9 +137,9 @@
 
 ```json
 {
-  "versionCode": 70,
-  "versionName": "alpha 2.31.12",
-  "apk": "qinglight-2.31.12.apk",
+  "versionCode": 71,
+  "versionName": "alpha 2.31.13",
+  "apk": "qinglight-2.31.13.apk",
   "notes": "更新内容会显示在弹窗里"
 }
 ```

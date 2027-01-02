@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme applied to the Android Window while the process is starting when the OS's Dark Mode setting is off -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <!-- Show a splash screen on the activity. Automatically removed when
+             the Flutter engine draws its first frame -->
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+    <!-- Theme applied to the Android Window as soon as the process has started.
+         This theme determines the color of the Android Window while your
+         Flutter UI initializes, as well as behind your Flutter UI while its
+         running.
+
+         This Theme is only used starting with V2 of Flutter's Android embedding. -->
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+
+    <!-- 2.31.12：轻light 专属扫码主题，深色底与暖橙取景线，固定竖屏 -->
+    <style name="QLightScannerTheme" parent="@style/zxing_CaptureTheme">
+        <item name="android:windowBackground">#FF0C1018</item>
+        <item name="android:statusBarColor">#FF0C1018</item>
+        <item name="android:navigationBarColor">#FF0C1018</item>
+        <!-- ZXing 4.3.0 中仅 viewfinder_laser / viewfinder_mask 是 style attr；
+             状态文字与结果点已由 q_scanner_view.xml 自定义，避免引用不存在的 attr。 -->
+        <item name="zxing_viewfinder_laser">#FFFF9F4A</item>
+        <item name="zxing_viewfinder_mask">#990C1018</item>
+    </style>
+</resources>
