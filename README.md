@@ -6,7 +6,7 @@
 
 - 下载页：`https://xiaozhenweiyan.github.io/qinglight/`
 - 更新清单：`https://xiaozhenweiyan.github.io/qinglight/version.json`
-- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.31.14.apk`
+- 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.31.15.apk`
 - 网页复刻版：`https://xiaozhenweiyan.github.io/qinglight/web/`（电脑与手机浏览器均可打开，原生能力提示下载安卓 App）
 - 可复制更新日志页：`https://xiaozhenweiyan.github.io/qinglight/changelog.html`（自动读取 `version.json`，一键复制更新说明）
 - 运维对接文档：[运维对接.md](./运维对接.md)（能碰 / 不能碰边界、版本号规则与核对点）
@@ -47,8 +47,9 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
-| `version.json` | 自动更新清单（当前指向 alpha 2.31.14 / versionCode 72） |
-| `qinglight-2.31.14.apk` | alpha 2.31.14（72），当前最新版，设置页顶部标题栏固定不动、修复关于弹层反馈邮箱窄屏溢出 |
+| `version.json` | 自动更新清单（当前指向 alpha 2.31.15 / versionCode 73） |
+| `qinglight-2.31.15.apk` | alpha 2.31.15（73），当前最新版，底栏黄色圆盘由 78 缩至 64；三种布局下每个工具按住浮起跟手、松手落回本类最近槽位并持久化；移除「已调整位置」提示弹窗 |
+| `qinglight-2.31.14.apk` | alpha 2.31.14（72），设置页顶部标题栏固定不动、修复关于弹层反馈邮箱窄屏溢出 |
 | `qinglight-2.31.13.apk` | alpha 2.31.13（71），修复左右对齐连带改变按钮内部排版、更新下载小窗偏上、设置页两个标题与两套背景 |
 | `qinglight-2.31.12.apk` | alpha 2.31.12（70），颜色调色台合并并支持 HEX/RGB、新增像素转化与拼豆转化、竖屏扫码与视觉修复 |
 | `qinglight-2.31.11.apk` | alpha 2.31.11（69），新增吸顶快捷目录与网格对齐、设置页背景加蒙版与关于、文本工具全面升级、分类内拖动排序 |
@@ -134,6 +135,7 @@
 | `source/2.31.12/` | 2.31.12 完整 Flutter 源码（颜色调色台合并并支持 HEX/RGB、新增像素转化与拼豆转化、竖屏扫码与视觉修复） |
 | `source/2.31.13/` | 2.31.13 完整 Flutter 源码（按钮内部居中、更新小窗居中、设置页去重标题与背景） |
 | `source/2.31.14/` | 2.31.14 完整 Flutter 源码（设置页顶部固定、关于弹层邮箱窄屏自适应） |
+| `source/2.31.15/` | 2.31.15 完整 Flutter 源码（底栏圆盘缩小为 64；三种布局下工具浮起跟手拖动、松手落回本类最近槽位；移除排序提示弹窗） |
 
 ## 新增功能：启动自动检测更新
 
@@ -145,9 +147,9 @@
 
 ```json
 {
-  "versionCode": 72,
-  "versionName": "alpha 2.31.14",
-  "apk": "qinglight-2.31.14.apk",
+  "versionCode": 73,
+  "versionName": "alpha 2.31.15",
+  "apk": "qinglight-2.31.15.apk",
   "notes": "更新内容会显示在弹窗里"
 }
 ```

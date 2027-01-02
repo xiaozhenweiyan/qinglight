@@ -376,16 +376,16 @@
         <p class="slogan">装在手机里的本地工具箱：不套网页、断网可用、打开就能用</p>
         <p class="hero-desc">把随手记、文本处理、编码换算、计时、设计配色与图像转化收进一个安静的应用里。所有计算都在本机完成，不依赖网页加载，也不把你的内容上传到别处。</p>
         <div class="hero-actions" id="download">
-          <a class="btn-primary" id="downloadBtn" href="./qinglight-2.31.14.apk" download>
+          <a class="btn-primary" id="downloadBtn" href="./qinglight-2.31.15.apk" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
-            <span id="downloadBtnText">下载 2.31.14 安装包</span>
+            <span id="downloadBtnText">下载 2.31.15 安装包</span>
           </a>
           <a class="btn-secondary" href="#updates">查看最新更新</a>
           <a class="btn-secondary" href="./web/" target="_blank" rel="noopener">打开网页版</a>
           <a class="btn-secondary" href="./changelog.html">可复制更新日志</a>
         </div>
         <div class="hero-meta">
-          <span class="badge" id="versionBadge">alpha 2.31.14 · versionCode 72</span>
+          <span class="badge" id="versionBadge">alpha 2.31.15 · versionCode 73</span>
           <span class="hero-hint">同签名可直接覆盖安装，无需卸载旧版</span>
         </div>
       </div>
@@ -403,7 +403,7 @@
           <div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.3-3.5 4-5 7-5s5.7 1.5 7 5"/></svg>个人</div>
         </div>
         <div class="panel-rows">
-          <div class="panel-row"><span>最新版本</span><span id="metaVersion">alpha 2.31.14（72）</span></div>
+          <div class="panel-row"><span>最新版本</span><span id="metaVersion">alpha 2.31.15（73）</span></div>
           <div class="panel-row"><span>安装包大小</span><span id="metaSize">Android APK</span></div>
           <div class="panel-row"><span>内置工具</span><span>29 项 · 7 类</span></div>
           <div class="panel-row"><span>系统要求</span><span>Android 5.0 及以上</span></div>
@@ -507,7 +507,7 @@
           </div>
         </article>
       </div>
-      <p class="tools-foot">工具清单对应源码 <code>source/2.31.14/lib/tool_bundle.dart</code> 的注册内容；各版本完整源码见仓库 <code>source/&lt;版本号&gt;/</code> 目录。</p>
+      <p class="tools-foot">工具清单对应源码 <code>source/2.31.15/lib/tool_bundle.dart</code> 的注册内容；各版本完整源码见仓库 <code>source/&lt;版本号&gt;/</code> 目录。</p>
     </div>
   </section>
 
@@ -516,25 +516,26 @@
       <div class="section-head">
         <div class="section-kicker">最新更新</div>
         <h2 class="section-title" id="updates-title">这一版改了什么</h2>
-        <p class="section-sub">按「同学反馈」与「体验修复」逐条列出 alpha 2.31.14 的更新；页面同时实时读取 <code>version.json</code>，发布后自动切换为清单中的最新版本说明。</p>
+        <p class="section-sub">按「同学反馈」与「稳定性与验证」逐条列出 alpha 2.31.15 的更新；页面同时实时读取 <code>version.json</code>，发布后自动切换为清单中的最新版本说明。</p>
       </div>
       <div class="paper notes-card" id="releaseNotesCard">
         <div class="notes-top">
-          <strong>alpha 2.31.14 更新说明</strong>
-          <span class="notes-status">顶部固定 · 细节精修 · versionCode 72</span>
+          <strong>alpha 2.31.15 更新说明</strong>
+          <span class="notes-status">圆盘缩小 · 工具跟手拖动 · versionCode 73</span>
         </div>
-        <p class="note-lead">【alpha 2.31.14 / versionCode 72】设置页顶部固定与细节精修，逐条写清楚</p>
+        <p class="note-lead">【alpha 2.31.15 / versionCode 73】底栏圆盘缩小与工具跟手拖动，逐条写清楚</p>
         <div class="note-group">
-          <h3 class="note-heading">一、体验修复</h3>
+          <h3 class="note-heading">一、同学反馈</h3>
           <ul class="note-list">
-            <li>设置页顶部标题栏固定不动：把「设置」标题与左右快捷入口从滚动列表中抽出，改为固定顶栏，滑动时标题始终停在顶部，只有下方内容滚动。</li>
-            <li>修复设置页「关于」弹层中反馈邮箱在窄屏下横向溢出的问题：邮箱文本改为自适应换行，小屏也能完整显示。</li>
+            <li>下方导航栏黄色圆盘缩小：由 78px 缩至 64px，鼓包更克制，仍与胶囊合成正圆连体轮廓，拖动全程恒为正圆、绝不越屏，松手照常吸附到最近节点。</li>
+            <li>每一个工具类别的每一个工具都支持按住跟手拖动：网格、胶囊、双列三种排列下，长按任意工具即浮起对应卡片并严格跟随手指移动，松手后浮起层消失并落在当前分类最近槽位，本类顺序自动持久化。</li>
+            <li>移除「已调整位置」提示弹窗：拖动落位直接生效，不再弹出多余提示打断操作。</li>
           </ul>
         </div>
         <div class="note-group">
           <h3 class="note-heading">二、稳定性与验证</h3>
           <ul class="note-list">
-            <li>新增 4 项 2.31.14 专项测试（覆盖标题固定、内容滚动、关于弹层与源码守护），并同步更新历史版本断言；全量回归全部通过，静态分析无错误与警告。</li>
+            <li>新增 2.31.15 专项测试，覆盖圆盘 64px 正圆与三种布局下的浮起跟手、落位持久化及无提示；同步更新历史版本与导航几何断言；全量回归全部通过，静态分析无错误与警告。</li>
           </ul>
         </div>
       </div>
@@ -594,7 +595,7 @@
         <article class="paper guide-card">
           <h3>版本号第三位数字递增规则</h3>
           <ul>
-            <li>同一大版本内的连续迭代写在第三位，如 <code>2.29.1</code>、<code>2.31.12</code>、<code>2.31.13</code>、<code>2.31.14</code>，按发布次序逐个递增，<code>versionCode</code> 同步递增。</li>
+            <li>同一大版本内的连续迭代写在第三位，如 <code>2.29.1</code>、<code>2.31.12</code>、<code>2.31.13</code>、<code>2.31.14</code>、<code>2.31.15</code>，按发布次序逐个递增，<code>versionCode</code> 同步递增；第二位固定为 <code>31</code>，未明确要求不改。</li>
             <li>曾经试过字母第三位（如 <code>2.29.a</code>），已撤回并统一为数字，便于排序与自动比对。</li>
           </ul>
         </article>
@@ -634,22 +635,23 @@
 (function () {
   'use strict';
 
-  // 页面内置的 2.31.14 更新说明：清单尚未发布到 2.31.14 或无法读取 version.json 时展示。
-  var RELEASE_VERSION = [2, 31, 12];
+  // 页面内置的 2.31.15 更新说明：清单尚未发布到 2.31.15 或无法读取 version.json 时展示。
+  var RELEASE_VERSION = [2, 31, 15];
   var RELEASE_NOTES = [
-    "【alpha 2.31.14 / versionCode 72】设置页顶部固定与细节精修，逐条写清楚",
+    "【alpha 2.31.15 / versionCode 73】底栏圆盘缩小与工具跟手拖动，逐条写清楚",
     "",
-    "一、体验修复",
-    "1. 设置页顶部标题栏固定不动：把「设置」标题与左右快捷入口从滚动列表中抽出，改为固定顶栏，滑动时标题始终停在顶部，只有下方内容滚动。",
-    "2. 修复设置页「关于」弹层中反馈邮箱在窄屏下横向溢出的问题：邮箱文本改为自适应换行，小屏也能完整显示。",
+    "一、同学反馈",
+    "1. 下方导航栏黄色圆盘缩小：由 78px 缩至 64px，鼓包更克制，仍与胶囊合成正圆连体轮廓，拖动全程恒为正圆、绝不越屏，松手照常吸附到最近节点。",
+    "2. 每一个工具类别的每一个工具都支持按住跟手拖动：网格、胶囊、双列三种排列下，长按任意工具即浮起对应卡片并严格跟随手指移动，松手后浮起层消失并落在当前分类最近槽位，本类顺序自动持久化。",
+    "3. 移除「已调整位置」提示弹窗：拖动落位直接生效，不再弹出多余提示打断操作。",
     "",
     "二、稳定性与验证",
-    "1. 新增 4 项 2.31.14 专项测试（覆盖标题固定、内容滚动、关于弹层与源码守护），并同步更新历史版本断言；全量回归全部通过，静态分析无错误与警告。"
+    "1. 新增 2.31.15 专项测试，覆盖圆盘 64px 正圆与三种布局下的浮起跟手、落位持久化及无提示；同步更新历史版本与导航几何断言；全量回归全部通过，静态分析无错误与警告。"
   ].join('\n');
 
   // 静态兜底：仅在无法读取 ./version.json（如 file:// 本地打开）时生效。
   var FALLBACK = {
-    apk: './qinglight-2.31.14.apk',
+    apk: './qinglight-2.31.15.apk',
     notes: RELEASE_NOTES
   };
 
@@ -729,11 +731,11 @@
   function applyFallback() {
     releaseNotesCard.hidden = true;
     downloadBtn.href = FALLBACK.apk;
-    downloadBtn.setAttribute('download', 'qinglight-2.31.14.apk');
-    downloadBtnText.textContent = '下载 2.31.14（静态兜底）';
-    versionBadge.textContent = 'alpha 2.31.14 · versionCode 72 · 静态兜底';
-    metaVersion.textContent = 'alpha 2.31.14（72）';
-    notesTitle.textContent = '更新说明 · alpha 2.31.14（静态兜底）';
+    downloadBtn.setAttribute('download', 'qinglight-2.31.15.apk');
+    downloadBtnText.textContent = '下载 2.31.15（静态兜底）';
+    versionBadge.textContent = 'alpha 2.31.15 · versionCode 73 · 静态兜底';
+    metaVersion.textContent = 'alpha 2.31.15（73）';
+    notesTitle.textContent = '更新说明 · alpha 2.31.15（静态兜底）';
     notesStatus.textContent = '未能实时读取清单 · 已显示页面内置说明';
     renderNotes(FALLBACK.notes);
   }

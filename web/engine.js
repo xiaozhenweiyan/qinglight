@@ -1,8 +1,8 @@
 /* 轻light 网页版核心：与 Flutter 源码 tools.dart / tool_bundle.dart 同口径的纯函数、工具注册表与本机状态 */
 'use strict';
 
-const APP_VERSION = 'alpha 2.31.14';
-const APP_BUILD = 72;
+const APP_VERSION = 'alpha 2.31.15';
+const APP_BUILD = 73;
 const FEEDBACK_EMAIL = 'xiaozhen.weiyan@gmail.com';
 const DOWNLOAD_URL = 'https://xiaozhenweiyan.github.io/qinglight/';
 const STORE_PREFIX = 'qlweb_';
