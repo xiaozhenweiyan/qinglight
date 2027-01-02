@@ -9,6 +9,8 @@
 - 最新版 APK：`https://xiaozhenweiyan.github.io/qinglight/qinglight-2.31.14.apk`
 - 网页复刻版：`https://xiaozhenweiyan.github.io/qinglight/web/`（电脑与手机浏览器均可打开，原生能力提示下载安卓 App）
 - 可复制更新日志页：`https://xiaozhenweiyan.github.io/qinglight/changelog.html`（自动读取 `version.json`，一键复制更新说明）
+- 运维对接文档：[运维对接.md](./运维对接.md)（能碰 / 不能碰边界、版本号规则与核对点）
+- 运维交流串：https://github.com/xiaozhenweiyan/qinglight/issues/1
 
 客户端 `lib/update.dart` 的 `UpdateChecker.base` 已指向上述地址，分享码为空。
 
