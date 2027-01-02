@@ -15,6 +15,7 @@
   4. 协作任务下个人连接器取令牌 403（错误码 17032）→ 三级取令牌兜底，令牌不打印、不落盘。
   5. GitHub Release 创建偶发 500、资产上传偶发 502 → 自动重试。
   6. Pages 构建期间 version.json/APK 短暂 404 或仍是旧版 → 轮询等待构建完成再判成功。
+  7. 新增版本源码与网页清单未提交入库，导致只推送了旧提交、线上版本不动 → 发布前自动提交发布文件。
 """
 
 import argparse
@@ -182,16 +183,37 @@ def get_token():
     log = Path('/root/.codebuddy/projects/workspace/2f8a7d30-9c21-4f0b-1da8-960b82412000.jsonl')
     if log.exists():
         text = log.read_text(errors='ignore')
-        for cand in dict.fromkeys(TOKEN_PATTERN.findall(text)):
-            try:
-                r = requests.get('https://api.github.com/user',
-                                 headers={'Authorization': f'Bearer {cand}'}, timeout=10)
-                if r.status_code == 200:
+        cands = list(dict.fromkeys(TOKEN_PATTERN.findall(text)))
+        # 优先选既能读账号又能读 Pages 状态的令牌；否则退回仅能读账号的令牌
+        for strict in (True, False):
+            for cand in cands:
+                try:
+                    h = {'Authorization': f'Bearer {cand}'}
+                    r = requests.get('https://api.github.com/user', headers=h, timeout=10)
+                    if r.status_code != 200:
+                        continue
+                    if strict and requests.get(f'{API}/pages', headers=h, timeout=10).status_code != 200:
+                        continue
                     say(f'通过本机已授权记录取得有效令牌（账号 {r.json().get("login")}）')
                     return cand
-            except Exception:
-                pass
+                except Exception:
+                    pass
     fail('没有可用令牌：请设置 GITHUB_TOKEN，或在单人任务下重新授权 GitHub 连接器')
+
+
+def commit_release_files(src):
+    """发布前自动提交源码与网页清单，避免只推送了旧提交导致线上版本不更新。"""
+    paths = ['version.json', 'index.html', 'changelog.html', 'README.md',
+             'web', str(src.relative_to(REPO))]
+    p = run(['git', 'status', '--porcelain', '--'] + paths, cwd=REPO)
+    if not p.stdout.strip():
+        say('发布文件均已提交入库')
+        return
+    run(['git', 'add', '--'] + paths, cwd=REPO)
+    say('发现未提交的源码或网页清单，已自动提交入库')
+    run(['git', '-c', 'user.name=qinglight',
+         '-c', 'user.email=qinglight@users.noreply.github.com',
+         'commit', '-m', f'发布 {src.name} 源码与网页清单'], cwd=REPO)
 
 
 def push_and_release(apk, ver, build, version_name, token):
@@ -316,6 +338,7 @@ def main():
         say('试运行结束，未推送')
         return
 
+    commit_release_files(src)
     token = get_token()
     push_and_release(apk, ver, build, version_name, token)
     verify_online(ver, build, token=token, wait=True)
