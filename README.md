@@ -44,7 +44,7 @@
 |---|---|
 | `index.html` | 下载页，提供最新版与自动更新体验入口 |
 | `version.json` | 自动更新清单（当前指向 alpha 2.31.11 / versionCode 69） |
-| `qinglight-2.31.11.apk` | alpha 2.31.11（69），当前最新版，新增吸顶快捷目录与网格对齐、设置页背景加蒙版与关于、文本工具全面升级、分类内拖动排序|
+| `qinglight-2.31.11.apk` | alpha 2.31.11（69），当前最新版，新增吸顶快捷目录与网格对齐、设置页背景加蒙版与关于、文本工具全面升级、分类内拖动排序 |
 | `qinglight-2.02-SNAP-6aed40e-TEST-NOTES-DRAFT-MD-WIP.apk` | alpha 2.02（24），随手记模块全面升级 |
 | `qinglight-2.01-SNAP-2707288-TEST-EARLY-UPDATE-FAIL.apk` | alpha 2.01（23），含启动自动检测更新功能 |
 | `qinglight-2.00-SNAP-2707288-TEST-EARLY-UPDATE-PROBE.apk` | alpha 2.00（22），含启动自动检测更新功能，安装后会自动发现 2.01 |
